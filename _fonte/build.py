@@ -647,7 +647,7 @@ def home():
       <p class="lede">Respostas diretas para as perguntas mais pesquisadas.</p>
     </div>
     <ul class="caminhos">
-{lista_artigos(ARTIGOS[:3])}
+{lista_artigos(sorted(ARTIGOS, key=lambda a: a.get("data", DATA), reverse=True)[:3])}
     </ul>
     <p style="margin-top:1.6rem"><a class="link" href="artigos.html">Ver todos os artigos</a></p>
   </div>
@@ -740,10 +740,17 @@ def privacidade():
 
 # ───────────────────────── Artigos ─────────────────────────
 
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+
+def data_texto(iso):
+    ano, mes, dia = iso.split("-")
+    return f"{int(dia)} de {MESES[int(mes) - 1]} de {ano}"
+
 def pagina_artigo(a):
+    data = a.get("data", DATA)
     url = f'{BASE}/{a["slug"]}'
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "inLanguage": "pt-BR",
-           "datePublished": DATA, "dateModified": DATA, "mainEntityOfPage": url, "image": BASE + "/assets/img/compartilhar.jpg",
+           "datePublished": data, "dateModified": data, "mainEntityOfPage": url, "image": BASE + "/assets/img/compartilhar.jpg",
            "author": {"@id": BASE + "/#medico"}, "publisher": {"@id": BASE + "/#medico"}}]
     busca = ('Artigo do site do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, que responde a pergunta do título de forma direta, '
              'com resumo no topo, explicação por tópicos e botão para agendar consulta. Texto em azul-marinho sobre fundo claro.')
@@ -768,7 +775,7 @@ def pagina_artigo(a):
     <div class="texto-longo">
       <p class="trilha"><a href="index.html">Início</a> / <a href="artigos.html">Artigos</a></p>
       <h1>{e(a["h1"])}</h1>
-      <p class="nota">Por Dr. Thiago Delgado, cirurgião plástico, CRM-MG 55287, RQE 41583. Atualizado em {DATA_TEXTO}.</p>
+      <p class="nota">Por Dr. Thiago Delgado, cirurgião plástico, CRM-MG 55287, RQE 41583. Atualizado em {data_texto(data)}.</p>
       <p class="resumo-artigo">{e(a["resumo"])}</p>
       {tab}
 {corpo}
@@ -809,7 +816,7 @@ def indice_artigos():
       <p class="lede">Respostas diretas para as dúvidas que eu mais escuto no consultório e que as pessoas mais pesquisam.</p>
     </div>
     <ul class="caminhos">
-{lista_artigos(ARTIGOS)}
+{lista_artigos(sorted(ARTIGOS, key=lambda a: a.get("data", DATA), reverse=True))}
     </ul>
   </div>
 </section>
