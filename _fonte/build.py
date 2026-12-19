@@ -1,0 +1,834 @@
+#!/usr/bin/env python3
+"""Gera as páginas do site drthiagodelgado.com.br em /home/claude/site.
+Os textos ficam aqui; o visual fica em assets/site.css e o comportamento em assets/site.js."""
+import json, html, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from artigos import ARTIGOS, DATA, DATA_TEXTO, CFM
+
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+BASE = "https://drthiagodelgado.com.br"
+GOOGLE = "https://www.google.com/maps/search/?api=1&query=Dr.+Thiago+Delgado+Cirurgi%C3%A3o+Pl%C3%A1stico&query_place_id=ChIJp6fsM_CbmAARTK-MwB7rGOc"
+NOTA, AVALIACOES, NOTA_DATA = "5,0", "61", "dezembro de 2026"
+INSTAGRAM = "https://www.instagram.com/drthiagodelgado/"
+ENDERECO = "Centro Médico Monte Sinai, Torre Leste, sala 505<br>Av. Presidente Itamar Franco, 4001, Cascatinha<br>Juiz de Fora, MG"
+
+FOTOS = {
+    "poltrona": ("thiago-consultorio-poltrona", (900, 1600), (1600, 1068), "Dr. Thiago Delgado sorrindo, sentado em uma poltrona do consultório"),
+    "consultorio": ("thiago-consultorio", (800, 1400), (1400, 934), "Dr. Thiago Delgado em seu consultório"),
+    "cirurgia": ("thiago-em-cirurgia", (600, 1000), (1000, 1500), "Dr. Thiago Delgado operando, de touca e máscara, no centro cirúrgico"),
+    "retrato": ("thiago-centro-cirurgico-retrato", (600, 1000), (1000, 1498), "Dr. Thiago Delgado com a roupa do centro cirúrgico do Hospital Monte Sinai"),
+    "pai": ("thiago-e-lindomar-delgado", (600, 1000), (1000, 1333), "Dr. Thiago Delgado e o pai, Dr. Lindomar Delgado, de máscara e roupa de centro cirúrgico, diante da frase O paciente não é só o paciente, ele é o amor de alguém"),
+}
+
+def e(t): return html.escape(t, quote=True)
+
+def img(chave, sizes, lazy=True, prio=False, pos=None):
+    nome, (p, g), (w, h), alt = FOTOS[chave]
+    extra = (' loading="lazy"' if lazy else "") + (' fetchpriority="high"' if prio else "") + (f' style="object-position:{pos}"' if pos else "")
+    return (f'<img src="assets/img/{nome}-{p}.jpg" srcset="assets/img/{nome}-{p}.jpg {p}w, assets/img/{nome}-{g}.jpg {g}w" '
+            f'sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}"{extra}>')
+
+def head(titulo, desc, caminho, busca, og_desc=None, jsonld=(), tipo="website"):
+    url = BASE + "/" + caminho
+    blocos = "\n".join(f'<script type="application/ld+json">\n{json.dumps(j, ensure_ascii=False)}\n</script>' for j in jsonld)
+    return f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titulo)}</title>
+<meta name="claude:search" content="{e(busca)}">
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="{tipo}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Dr. Thiago Delgado">
+<meta property="og:title" content="{e(titulo)}">
+<meta property="og:description" content="{e(og_desc or desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}/assets/img/compartilhar.jpg">
+<meta name="theme-color" content="#242C3F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/aboreto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/mulish.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+{blocos}
+</head>
+'''
+
+def topo(home=False, botao=True):
+    p = "" if home else "index.html"
+    b = '\n        <li class="fica"><a class="btn" href="agendar.html">Agendar consulta</a></li>' if botao else ""
+    return f'''<header class="topo">
+  <div class="wrap">
+    <a href="index.html" aria-label="Dr. Thiago Delgado, página inicial"><span class="lockup"></span></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="{p}#procedimentos">Procedimentos</a></li>
+        <li><a href="{p}#consulta">A consulta</a></li>
+        <li><a href="{p}#sobre">Sobre</a></li>
+        <li><a href="artigos.html">Artigos</a></li>{b}
+      </ul>
+    </nav>
+  </div>
+</header>
+'''
+
+def rodape(barra=True):
+    b = '\n<div class="barra"><a class="btn" href="agendar.html">Agendar consulta</a></div>\n' if barra else "\n"
+    estilo = "" if barra else ' style="padding-bottom:3rem"'
+    return f'''<footer class="rodape"{estilo}>
+  <div class="wrap">
+    <div>
+      <span class="lockup" role="img" aria-label="Thiago Delgado"></span>
+      <p>Cirurgião plástico<br>CRM-MG 55287, RQE 41583</p>
+      <p><a class="link" href="{CFM}" target="_blank" rel="noopener">Conferir registro no CFM</a></p>
+      <p><a class="link" href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @drthiagodelgado</a></p>
+    </div>
+    <div>
+      <strong>Onde eu atendo</strong>
+      <p>Clínica Lindomar Delgado<br>{ENDERECO}</p>
+      <p>Cirurgias no Hospital Monte Sinai</p>
+    </div>
+    <div>
+      <strong>Agendamento</strong>
+      <p>Com a Tamires, pelo WhatsApp<br>Segunda a sexta, das 9h às 17h</p>
+      <p><a class="link" href="agendar.html">Agendar consulta</a></p>
+      <p><a class="link" href="artigos.html">Artigos</a></p>
+      <p><a class="link" href="politica-de-privacidade.html">Privacidade e cookies</a></p>
+    </div>
+    <p class="aviso">Este site tem caráter informativo. A indicação de qualquer procedimento depende de avaliação médica individual, e os prazos de recuperação variam de pessoa para pessoa.</p>
+  </div>
+</footer>
+{b}
+<div class="cookies" id="cookies" hidden>
+  <p>Este site usa cookies de medição da Meta para entender as visitas e melhorar os anúncios. Você escolhe se aceita.</p>
+  <div class="acoes">
+    <button class="btn" type="button" data-cookies="sim">Aceitar</button>
+    <button class="btn btn-linha" type="button" data-cookies="nao">Recusar</button>
+    <a class="link" href="politica-de-privacidade.html">Saber mais</a>
+  </div>
+</div>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+'''
+
+def duvidas(lista):
+    return "\n".join(f'      <details>\n        <summary>{e(q)}</summary>\n        <p>{e(a)}</p>\n      </details>' for q, a in lista)
+
+def faq_ld(lista):
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in lista]}
+
+def tempo(itens, classe=""):
+    c = "tempo" + (" tres" if len(itens) == 3 else "") + classe
+    li = "\n".join(f'      <li><span class="tempo-quando">{e(q)}</span><span class="tempo-oque">{e(o)}</span></li>' for q, o in itens)
+    return f'<ol class="{c}">\n{li}\n    </ol>'
+
+VALOR = '''<div class="valor">
+        <strong>R$ 1.200</strong>
+        <p>Consulta presencial em Juiz de Fora ou online. Pode ser dividida em duas vezes: metade no agendamento, para reservar a data, e metade até uma semana antes. Cartão ou Pix.</p>
+        <p>Atendimento particular, sem convênios.</p>
+      </div>'''
+
+FECHO = '''<section class="secao {cls}fecho">
+  <div class="wrap">
+    <h2>Faz sentido para você?</h2>
+    <p class="lede">{texto}</p>
+    <a class="btn" href="agendar.html">Agendar consulta</a>
+    <span class="assinatura" role="img" aria-label="Dr. Thiago Delgado"></span>
+  </div>
+</section>
+'''
+
+ESTRELA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z"/></svg>'
+
+# ───────────────────────── Procedimentos ─────────────────────────
+
+CUSTO = "O valor depende de cada caso e é fechado na consulta, com orçamento válido por 3 meses. O pagamento pode ser à vista no Pix ou parcelado no cartão, conforme a avaliação."
+CICATRIZ = "Na consulta eu te mostro onde ela fica e como cuidamos dela. Tomo o maior cuidado para que a cicatriz seja a melhor possível."
+DOR = "Com a sedação você não sente nada durante o procedimento. Depois, é um desconforto controlado com a medicação que eu prescrevo."
+RISCO = "Todo procedimento cirúrgico exige cuidados, e o meu trabalho é reduzir os riscos ao máximo: uma equipe boa, paciente bem preparada, boas orientações no pós-operatório e uma excelente estrutura, em um hospital de altíssimo nível. Na consulta eu explico os cuidados do seu caso."
+IMC = "A referência que eu uso é um IMC abaixo de 28. Isso vale também para quem fez cirurgia bariátrica."
+
+PROCS = [
+ dict(
+  slug="protese-de-mama", nome="Prótese de Mama Recuperação Rápida TD",
+  queixa="Mama pequena ou que perdeu volume",
+  resumo="Cirurgia de manhã, em casa à tarde. O tamanho você escolhe comigo, vendo a simulação 3D.",
+  titulo="Prótese de mama em Juiz de Fora com recuperação rápida",
+  desc="Prótese de Mama Recuperação Rápida TD com o Dr. Thiago Delgado, em Juiz de Fora: cirurgia de manhã, em casa à tarde, tamanho escolhido na simulação 3D e volta ao treino em 10 a 15 dias.",
+  alt="Mamoplastia de aumento com prótese de silicone", local="Mama",
+  lede="Um volume proporcional ao seu corpo, escolhido com você na simulação 3D, e uma cirurgia planejada para você voltar logo à sua rotina.",
+  foto=("retrato", "50% 12%"), ancora="Ver a recuperação dia a dia",
+  para_lede="Depois da amamentação é muito comum a mama perder volume e sustentação. Não é falta de treino. É biologia. E há quem sempre tenha desejado um pouco mais de volume.",
+  colunas=[("Você quer mais volume", "A mama é pequena para o seu corpo, ou ficou menor depois de amamentar, e não tem queda de pele."),
+           ("Você já tem prótese", "Quer trocar a prótese e não precisa retirar pele. O planejamento segue o mesmo caminho."),
+           ("Sua mama tem queda de pele", "Aí o caminho costuma ser a mastopexia com prótese, que levanta e remodela a mama. Eu avalio isso com você na consulta.")],
+  faixa_h2="Do dia da cirurgia ao treino",
+  faixa_lede="Recuperação rápida, para mim, é você se sentir segura para retomar a vida sem pressa e sem ficar parada.",
+  itens=[("De manhã", "Cirurgia de 40 a 50 minutos no Hospital Monte Sinai, com anestesia local e sedação leve na maioria dos casos."),
+         ("À tarde", "Você já está em casa."),
+         ("Na mesma semana", "Confortável para voltar à rotina, como trabalho e faculdade."),
+         ("10 a 15 dias", "De volta ao treino. Dormir de lado, depois de 15 a 20 dias.")],
+  nota="Esses são os prazos mais comuns. O seu eu confirmo na consulta e nos retornos.",
+  cons_h2="O tamanho você escolhe vendo",
+  cons_ps=["O tamanho da prótese não se escolhe pela foto de outra pessoa. Na consulta fazemos a simulação 3D e você vê, no seu próprio corpo, como cada volume fica.",
+           "A escolha é proporcional ao seu tórax e ao resultado que você quer. Muita gente muda de ideia quando vê a simulação."],
+  inclui=["Avaliação completa e exame físico", "Simulação 3D", "Plano cirúrgico personalizado", "Orçamento válido por 3 meses"],
+  faq_h2="Dúvidas sobre a prótese de mama",
+  faq=[("Vou precisar ficar internada?", "Não. A cirurgia é feita de manhã e à tarde você já está em casa."),
+       ("Qual é a anestesia?", "Na maioria das vezes, anestesia local com sedação leve, o que reduz riscos e dá mais conforto. A anestesia do seu caso eu defino com você na consulta, sempre buscando a opção mais segura."),
+       ("Quanto tempo dura a cirurgia?", "Aproximadamente de 40 a 50 minutos."),
+       ("Dói?", DOR),
+       ("É perigoso colocar prótese de mama?", RISCO),
+       ("Quem tem prótese pode fazer mamografia?", "Pode. Inclusive, quem coloca prótese deve fazer o controle anual com um exame de imagem, como a ressonância ou a ultrassonografia."),
+       ("Quando posso dormir de lado?", "Depois de 15 a 20 dias você pode voltar a dormir de lado."),
+       ("Como eu escolho o tamanho?", "Na consulta, com a simulação 3D. A escolha é proporcional ao seu tórax e ao resultado que você quer."),
+       ("Como fica a cicatriz?", CICATRIZ),
+       ("Em quanto tempo volto a treinar?", "Normalmente entre 10 e 15 dias. Na mesma semana da cirurgia você já deve se sentir confortável para voltar ao trabalho ou à faculdade."),
+       ("Quanto custa?", CUSTO)],
+  outros=["mastopexia-com-protese"],
+ ),
+ dict(
+  slug="mastopexia-com-protese", nome="Mastopexia com prótese",
+  queixa="Mama com queda de pele",
+  resumo="Levanta e remodela a mama. A prótese entra quando falta volume.",
+  titulo="Mastopexia com prótese em Juiz de Fora",
+  desc="Mastopexia com prótese com o Dr. Thiago Delgado, em Juiz de Fora: levanta e remodela a mama com queda de pele, com alta normalmente no mesmo dia e volta ao treino em 10 a 15 dias.",
+  alt="Mastopexia, lifting de mama", local="Mama",
+  lede="Para a mama que perdeu sustentação. A cirurgia levanta e remodela, e a prótese devolve o volume quando ele faz falta.",
+  foto=("consultorio", "60% 50%"), ancora="Ver como é a recuperação",
+  para_lede="Depois da amamentação é muito comum a mama perder volume e sustentação. Não é falta de treino. É biologia.",
+  colunas=[("Sua mama tem queda de pele", "A mastopexia retira o excesso de pele, levanta e remodela a mama."),
+           ("Falta volume também", "A prótese entra quando, além de levantar, você quer mais volume. Isso eu defino com você na consulta."),
+           ("Você já tem prótese", "Na troca de prótese em que é preciso retirar pele, o planejamento segue o caminho da mastopexia.")],
+  faixa_h2="Como é a recuperação",
+  faixa_lede="Você não precisa, nem deve, ficar parada. Movimentar-se faz parte de uma boa recuperação.",
+  itens=[("No dia", "Cirurgia no Hospital Monte Sinai. Normalmente você vai para casa no mesmo dia."),
+         ("No dia seguinte", "Já pode usar o celular e o computador e subir e descer escada."),
+         ("Nos primeiros dias", "Algumas limitações no início, sempre se movimentando."),
+         ("10 a 15 dias", "De volta ao treino.")],
+  nota="Esses são os prazos mais comuns. O seu eu confirmo na consulta e nos retornos.",
+  cons_h2="Com ou sem prótese? A gente decide junto",
+  cons_ps=["A mastopexia levanta e remodela a mama com ou sem prótese. O que define é o volume que você tem hoje e o resultado que você quer.",
+           "Na consulta eu examino, faço a simulação 3D e te mostro as opções para o seu caso."],
+  inclui=["Avaliação completa e exame físico", "Simulação 3D", "Plano cirúrgico personalizado", "Orçamento válido por 3 meses"],
+  faq_h2="Dúvidas sobre a mastopexia",
+  faq=[("Qual é a diferença entre prótese de mama e mastopexia?", "A prótese aumenta o volume. A mastopexia retira o excesso de pele, levanta e remodela a mama. Quando a mama caiu e também perdeu volume, as duas coisas são feitas na mesma cirurgia."),
+       ("Dá para levantar a mama sem colocar prótese?", "Dá. A mastopexia levanta e remodela com ou sem prótese. Se o seu caso pede volume extra, eu defino com você na consulta."),
+       ("Vou precisar ficar internada?", "Normalmente não. Na maioria dos casos você vai para casa no mesmo dia."),
+       ("Qual é a anestesia?", "Eu defino na consulta, de acordo com o seu caso, sempre buscando a opção mais segura para você."),
+       ("Como fica a cicatriz?", CICATRIZ),
+       ("Quantos anos dura uma mastopexia?", "A mastopexia retira o excesso de pele e alivia o peso da mama sobre a pele. Em alguns casos o resultado se mantém por toda a vida. Em outros, dependendo dos cuidados e principalmente da variação de peso, a mama pode voltar a ceder com o tempo, e aí pode ser preciso retirar mais um pouco de pele."),
+       ("Mastopexia é perigosa?", RISCO),
+       ("Em quanto tempo volto a treinar?", "Normalmente entre 10 e 15 dias."),
+       ("Quanto custa?", CUSTO)],
+  outros=["protese-de-mama"],
+ ),
+ dict(
+  slug="minilipolaser", nome="MiniLipoLaserTD",
+  queixa="Gordura localizada, sem flacidez",
+  resumo="Abdome, flancos, braços, culote, interno de coxa e região do sutiã, por dois furinhos de 5 mm.",
+  titulo="MiniLipoLaserTD em Juiz de Fora, lipo com recuperação rápida",
+  desc="MiniLipoLaserTD com o Dr. Thiago Delgado, em Juiz de Fora: gordura localizada tratada por dois furinhos de 5 mm, com anestesia local e sedação, alta no mesmo dia e volta ao treino em 1 semana a 15 dias.",
+  alt="Minilipoaspiração a laser", local="Abdome, flancos, braços, culote, coxas e costas",
+  lede="Para a gordura localizada que não vai embora com dieta nem com treino, tratada por dois furinhos de 5 mm e com alta no mesmo dia.",
+  foto=("cirurgia", "50% 30%"), ancora="Ver a recuperação dia a dia",
+  para_lede="Você treina. Você se cuida. E ela continua aí. Gordura localizada não é falta de esforço, e é para ela que a MiniLipoLaserTD existe.",
+  colunas=[("Gordura localizada, sem flacidez", "Abdome, flancos, braços, culote, interno de coxa e região do sutiã. É feita por áreas."),
+           ("Gordura com um pouco de flacidez", "Associo as tecnologias Quantum e Morpheus, que estimulam a retração da pele, no mesmo procedimento."),
+           ("Sobra de pele ou diástase", "Aí a MiniLipoLaserTD não resolve sozinha. O caminho costuma ser a lipoabdominoplastia.")],
+  faixa_h2="Do dia do procedimento ao treino",
+  faixa_lede="Potinho cheio, pochete vazia. E você de volta à rotina na mesma semana.",
+  itens=[("No dia", "Dois furinhos de 5 mm, anestesia local com sedação e alta no mesmo dia."),
+         ("Na mesma semana", "De volta à sua rotina."),
+         ("1 semana a 15 dias", "De volta ao treino."),
+         ("No primeiro mês", "Cinta, placas e drenagens com uma fisioterapeuta experiente.")],
+  nota="Esses são os prazos mais comuns. O seu eu confirmo na consulta e nos retornos.",
+  cons_h2="Cada área é avaliada na consulta",
+  cons_ps=["Na consulta eu avalio a quantidade de gordura, a qualidade da pele e se vale associar alguma tecnologia para a flacidez.",
+           "A gordura retirada também pode ser preparada para o enxerto glúteo, quando isso faz sentido para você."],
+  inclui=["Avaliação completa e exame físico", "Bioimpedância", "Plano cirúrgico personalizado", "Orçamento válido por 3 meses"],
+  faq_h2="Dúvidas sobre a MiniLipoLaserTD",
+  faq=[("Quando a mini lipo é indicada?", "Quando existe gordura localizada e a pele ainda tem boa firmeza. Se já houver flacidez, eu associo tecnologias de retração de pele. Se houver sobra de pele, o caminho costuma ser a lipoabdominoplastia."),
+       ("A MiniLipoLaserTD precisa de corte grande?", "Não. São dois furinhos de 5 mm, com anestesia local e sedação."),
+       ("Vou precisar ficar internada?", "Não. Você é liberada do hospital no mesmo dia."),
+       ("Dói?", DOR),
+       ("Quantos litros de gordura a mini lipo tira?", "Toda a gordura que pode ser removida da região escolhida. Já tive paciente em que saíram 4 litros do abdome e paciente em que saíram 400 ml, porque havia pouca gordura. Depende de quanta gordura existe para tirar."),
+       ("Mini lipo é perigosa?", RISCO),
+       ("A MiniLipoLaserTD corrige diástase?", "Não. Diástase é o afastamento dos músculos do abdome e se corrige na lipoabdominoplastia ou na MILA, feita por furinhos. Eu avalio isso na consulta."),
+       ("Em quanto tempo volto a treinar?", "Normalmente entre 1 semana e 15 dias."),
+       ("Existe um peso ideal para fazer?", IMC),
+       ("Quanto custa?", "O valor depende da área, da quantidade de gordura e da qualidade da pele, e é fechado na consulta, com orçamento válido por 3 meses.")],
+  outros=["quantum-e-morpheus", "lipoabdominoplastia", "enxerto-gluteo"],
+ ),
+ dict(
+  slug="lipoabdominoplastia", nome="Lipoabdominoplastia",
+  queixa="Abdome com flacidez ou sobra de pele",
+  resumo="Trata a gordura e retira o excesso de pele. Quando existe diástase, ela é corrigida na mesma cirurgia.",
+  titulo="Lipoabdominoplastia em Juiz de Fora",
+  desc="Lipoabdominoplastia com o Dr. Thiago Delgado, em Juiz de Fora: trata a gordura, retira o excesso de pele do abdome e corrige a diástase, com volta ao treino geralmente em 30 a 45 dias.",
+  alt="Abdominoplastia com lipoaspiração", local="Abdome",
+  lede="Para o abdome com flacidez ou sobra de pele. Trata a gordura, retira o excesso de pele e, quando existe diástase, corrige na mesma cirurgia.",
+  foto=("retrato", "50% 12%"), ancora="Ver como é a recuperação",
+  para_lede="Quando sobra pele, só tirar gordura não resolve. É aí que a lipoabdominoplastia entra.",
+  colunas=[("Sobra de pele no abdome", "A pele perdeu a firmeza e não volta ao lugar. A cirurgia retira esse excesso e trata a gordura junto."),
+           ("Diástase", "O afastamento dos músculos do abdome pode ser fechado pela cicatriz da abdominoplastia ou pela MILA, por três furinhos na linha da cesárea, com vídeo. Eu avalio qual se aplica ao seu caso."),
+           ("Depois da bariátrica", "Atendo pacientes que fizeram cirurgia bariátrica, com IMC abaixo de 28.")],
+  faixa_h2="Como é a recuperação",
+  faixa_lede="Você não precisa, nem deve, ficar parada. Movimentar-se faz parte de uma boa recuperação.",
+  itens=[("No dia", "Cirurgia no Hospital Monte Sinai. A alta costuma ser no mesmo dia ou na manhã seguinte."),
+         ("No dia seguinte", "Já pode usar o celular e o computador e subir e descer escada."),
+         ("Nas primeiras semanas", "Algumas limitações no início, sempre se movimentando."),
+         ("30 a 45 dias", "De volta ao treino, em geral.")],
+  nota="Esses são os prazos mais comuns. O seu eu confirmo na consulta e nos retornos.",
+  cons_h2="O plano certo depende do exame",
+  cons_ps=["Gordura, flacidez, sobra de pele e diástase pedem caminhos diferentes. Na consulta eu examino o seu abdome e te explico qual cirurgia faz sentido para você.",
+           "A cicatriz é parecida com a da cesárea, só que mais extensa: normalmente vai de um ossinho do quadril até o outro."],
+  inclui=["Avaliação completa e exame físico", "Bioimpedância", "Plano cirúrgico personalizado", "Orçamento válido por 3 meses"],
+  faq_h2="Dúvidas sobre a lipoabdominoplastia",
+  faq=[("Como é a cicatriz?", "É parecida com a da cesárea, só que mais extensa: normalmente vai de um ossinho do quadril até o outro."),
+       ("Dá para corrigir a diástase sem o corte da abdominoplastia?", "Em alguns casos, sim, pela MILA: três furinhos na linha da cicatriz da cesárea, com a costura feita por vídeo. Eu avalio na consulta se ela se aplica a você."),
+       ("Qual o tamanho de diástase para operar?", "Qualquer tamanho de diástase pode ser corrigido, quando há necessidade. A correção pode ser feita por vídeo, na MILA, pela abdominoplastia clássica ou até pela cicatriz da cesárea."),
+       ("Abdominoplastia é perigosa?", RISCO),
+       ("Vou precisar ficar internada?", "A alta costuma ser no mesmo dia ou na manhã seguinte."),
+       ("Em quanto tempo volto a treinar?", "Geralmente entre 30 e 45 dias."),
+       ("Existe um peso ideal para operar?", IMC),
+       ("Quanto custa?", CUSTO)],
+  outros=["minilipolaser", "quantum-e-morpheus"],
+ ),
+ dict(
+  slug="quantum-e-morpheus", nome="Quantum e Morpheus",
+  queixa="Flacidez leve, sem sobra de pele",
+  resumo="Tecnologias que estimulam a retração da pele. Podem ser associadas à MiniLipoLaserTD.",
+  titulo="Quantum e Morpheus para flacidez em Juiz de Fora",
+  desc="Tecnologias Quantum e Morpheus com o Dr. Thiago Delgado, em Juiz de Fora: estimulam a retração da pele quando o incômodo é a flacidez, sozinhas ou associadas à MiniLipoLaserTD.",
+  alt="Radiofrequência para retração de pele", local="Pele",
+  lede="Tecnologias que estimulam a retração da pele, para quando o incômodo é a flacidez e não o excesso de pele.",
+  foto=("consultorio", "60% 50%"), ancora="Ver o que elas fazem",
+  para_lede="Flacidez e sobra de pele parecem a mesma coisa, mas pedem tratamentos diferentes.",
+  colunas=[("Flacidez leve", "A pele perdeu firmeza, mas não há sobra para retirar. As tecnologias podem resolver sozinhas."),
+           ("Gordura e flacidez juntas", "Associo as tecnologias à MiniLipoLaserTD: a gordura sai e a pele é tratada no mesmo procedimento."),
+           ("Sobra de pele", "Aí as tecnologias não bastam. O caminho costuma ser uma cirurgia que retira pele, como a lipoabdominoplastia.")],
+  faixa_h2="O que elas fazem e o que não fazem",
+  faixa_lede="Saber o limite de cada tratamento evita frustração.",
+  pares=[("O que fazem", "Estimulam a retração da pele. São usadas quando o incômodo é a flacidez, e não o excesso de pele."),
+         ("O que não fazem", "Não retiram gordura, que é tratada com a MiniLipoLaserTD, e não corrigem a diástase.")],
+  cons_h2="Só tecnologia ou tecnologia com cirurgia?",
+  cons_ps=["Na consulta eu avalio a sua pele e te digo com clareza o que dá para esperar de cada caminho.",
+           "Se houver gordura junto, o plano costuma combinar as tecnologias com a MiniLipoLaserTD."],
+  inclui=["Avaliação completa e exame físico", "Bioimpedância", "Plano de tratamento personalizado", "Orçamento válido por 3 meses"],
+  faq_h2="Dúvidas sobre Quantum e Morpheus",
+  faq=[("Quantum e Morpheus tiram gordura?", "Não. Eles estimulam a retração da pele. A gordura é tratada com a MiniLipoLaserTD."),
+       ("Corrigem diástase?", "Não. A diástase se corrige na lipoabdominoplastia ou na MILA."),
+       ("Podem ser feitos junto com a MiniLipoLaserTD?", "Sim. Quando além da gordura já existe uma certa flacidez, eu associo as tecnologias no mesmo procedimento."),
+       ("Como é a recuperação?", "Depende da área tratada e de as tecnologias serem feitas sozinhas ou junto com outro procedimento. Eu explico o seu caso na consulta."),
+       ("Quanto custa?", "O valor depende da área e do grau de flacidez, e é fechado na consulta, com orçamento válido por 3 meses.")],
+  outros=["minilipolaser", "lipoabdominoplastia"],
+ ),
+ dict(
+  slug="enxerto-gluteo", nome="Enxerto glúteo",
+  queixa="Bumbum com pouco volume",
+  resumo="A gordura retirada de outra região é preparada e colocada no bumbum.",
+  titulo="Enxerto glúteo com gordura própria em Juiz de Fora",
+  desc="Enxerto glúteo com o Dr. Thiago Delgado, em Juiz de Fora: mais volume no bumbum com a sua própria gordura, retirada de outra região do corpo com a MiniLipoLaserTD.",
+  alt="Lipoenxertia glútea", local="Glúteos",
+  lede="Mais volume no bumbum com a sua própria gordura, retirada de outra região do corpo.",
+  foto=("cirurgia", "50% 30%"), ancora="Ver como funciona",
+  para_lede="O enxerto glúteo aproveita a gordura que sobra em um lugar para dar volume onde falta.",
+  colunas=[("Bumbum com pouco volume", "Você quer mais volume usando a sua própria gordura."),
+           ("Gordura sobrando em outra região", "A gordura retirada com a MiniLipoLaserTD é preparada e colocada no bumbum."),
+           ("Tudo no mesmo procedimento", "A retirada da gordura e o enxerto são feitos juntos.")],
+  faixa_h2="Como funciona",
+  faixa_lede="É um procedimento feito junto com a MiniLipoLaserTD.",
+  itens=[("Retirada", "A gordura é retirada de outra região do corpo, com a MiniLipoLaserTD."),
+         ("Preparo", "Essa gordura é preparada para o enxerto."),
+         ("Enxerto", "A gordura preparada é colocada no bumbum.")],
+  cons_h2="O que dá para fazer no seu caso",
+  cons_ps=["Na consulta eu avalio de onde a gordura pode ser retirada e o resultado que você quer, e monto o plano com você."],
+  inclui=["Avaliação completa e exame físico", "Bioimpedância", "Plano cirúrgico personalizado", "Orçamento válido por 3 meses"],
+  faq_h2="Dúvidas sobre o enxerto glúteo",
+  faq=[("De onde vem a gordura do enxerto?", "De outra região do seu próprio corpo. Ela é retirada com a MiniLipoLaserTD, preparada e colocada no bumbum."),
+       ("O enxerto é feito junto com a lipo?", "Sim. A gordura retirada na MiniLipoLaserTD é a que vai para o bumbum."),
+       ("Quanto tempo dura o enxerto de gordura no glúteo?", "Ele é definitivo a partir do momento em que a gordura pega. No início existe uma fase de absorção, que pode durar até 15 a 20 dias. Depois a gordura tende a ficar estável, desde que não haja grandes variações de peso."),
+       ("O que fazer para não perder o enxerto?", "Depois da fase inicial de absorção, o que mais protege o resultado é evitar grandes variações de peso."),
+       ("Quais são os riscos?", RISCO),
+       ("Como é a recuperação?", "Os cuidados do seu caso eu explico na consulta, junto com os da MiniLipoLaserTD."),
+       ("Quanto custa?", "O enxerto entra no orçamento junto com a MiniLipoLaserTD. O valor é fechado na consulta, com orçamento válido por 3 meses.")],
+  outros=["minilipolaser"],
+ ),
+]
+POR_SLUG = {p["slug"]: p for p in PROCS}
+
+def pagina_proc(p):
+    ld = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": p["nome"], "url": f'{BASE}/{p["slug"]}', "inLanguage": "pt-BR",
+           "about": {"@type": "MedicalProcedure", "name": p["nome"], "alternateName": p["alt"], "bodyLocation": p["local"]},
+           "author": {"@id": BASE + "/#medico"}}, faq_ld(p["faq"])]
+    busca = (f'Página do procedimento {p["nome"]} no site do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora. '
+             'Explica para quem é, como funciona a recuperação, como é a consulta e as dúvidas mais comuns, com botão para agendar. Visual em azul-marinho, areia e dourado.')
+    chave, pos = p["foto"]
+    cols = "\n".join(f'      <li>\n        <h3>{e(h)}</h3>\n        <p>{e(t)}</p>\n      </li>' for h, t in p["colunas"])
+    if "pares" in p:
+        miolo = '<ul class="pares">\n' + "\n".join(f'      <li><h3>{e(h)}</h3><p>{e(t)}</p></li>' for h, t in p["pares"]) + "\n    </ul>"
+    else:
+        miolo = tempo(p["itens"])
+    nota = f'\n    <p class="nota" style="margin-top:2rem">{e(p["nota"])}</p>' if p.get("nota") else ""
+    ps = "\n".join(f"      <p>{e(t)}</p>" for t in p["cons_ps"])
+    inclui = "\n".join(f"        <li>{e(i)}</li>" for i in p["inclui"])
+    outros = "\n".join(f'      <a class="link" href="{s}.html">{e(POR_SLUG[s]["nome"])}</a>' for s in p["outros"])
+    return head(p["titulo"], p["desc"], p["slug"], busca, og_desc=p["lede"], jsonld=ld, tipo="article") + f'''<body>
+
+{topo()}
+<main>
+
+<section class="abertura proc-abertura">
+  <div class="wrap">
+    <div class="abertura-texto">
+      <p class="trilha"><a href="index.html">Início</a> / <a href="index.html#procedimentos">Procedimentos</a></p>
+      <h1>{e(p["nome"])}</h1>
+      <p class="lede">{e(p["lede"])}</p>
+      <div class="acoes">
+        <a class="btn" href="agendar.html">Agendar consulta</a>
+        <a class="link" href="#como-funciona">{e(p["ancora"])}</a>
+      </div>
+      <p class="registro">Dr. Thiago Delgado, cirurgião plástico. CRM-MG 55287, RQE 41583. Juiz de Fora, MG.</p>
+    </div>
+    <figure>
+      {img(chave, "(max-width: 860px) 90vw, 34vw", lazy=False, prio=True, pos=pos)}
+    </figure>
+  </div>
+</section>
+
+<section class="secao" id="para-quem">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>É para você?</h2>
+      <p class="lede">{e(p["para_lede"])}</p>
+    </div>
+    <ul class="colunas">
+{cols}
+    </ul>
+  </div>
+</section>
+
+<section class="secao faixa" id="como-funciona">
+  <span class="monograma" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>{e(p["faixa_h2"])}</h2>
+      <p class="lede">{e(p["faixa_lede"])}</p>
+    </div>
+    {miolo}{nota}
+  </div>
+</section>
+
+<section class="secao" id="consulta">
+  <div class="wrap dupla topo-alinhado">
+    <figure class="alta">
+      {img("poltrona" if chave == "consultorio" else "consultorio", "(max-width: 860px) 100vw, 46vw", pos="60% 35%")}
+    </figure>
+    <div class="dupla-texto">
+      <h2>{e(p["cons_h2"])}</h2>
+{ps}
+      <ul class="inclui">
+{inclui}
+      </ul>
+      {VALOR}
+      <a class="btn" href="agendar.html">Agendar consulta</a>
+    </div>
+  </div>
+</section>
+
+<section class="secao areia" id="duvidas">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>{e(p["faq_h2"])}</h2>
+    </div>
+    <div class="duvidas">
+{duvidas(p["faq"])}
+    </div>
+    <div class="cabeca" style="margin:3rem 0 0">
+      <h3>Procedimentos relacionados</h3>
+      <div class="outros">
+{outros}
+      </div>
+    </div>
+  </div>
+</section>
+
+{FECHO.format(cls="", texto="O próximo passo é a consulta. Responda três perguntas rápidas e fale com a Tamires, da minha equipe, para marcar a sua data.")}
+</main>
+
+{rodape()}'''
+
+# ───────────────────────── Home ─────────────────────────
+
+FAQ_HOME = [
+ ("Você atende por plano de saúde?", "Não. O atendimento é particular, tanto na consulta quanto na cirurgia."),
+ ("Quanto custa a consulta e como é o pagamento?", "A consulta custa R$ 1.200, presencial em Juiz de Fora ou online. Pode ser dividida em duas vezes: metade no agendamento, para reservar a data, e metade até uma semana antes. Cartão ou Pix."),
+ ("A consulta pode ser online?", "Pode. A primeira consulta pode ser presencial, em Juiz de Fora, ou online."),
+ ("Quanto tempo de espera para consulta?", "A agenda costuma estar cheia para os próximos 3 a 4 meses. Quanto antes você marcar, antes consegue a sua data."),
+ ("Em quanto tempo eu volto a treinar?", "Depende do procedimento. Prótese de mama e mastopexia: de 10 a 15 dias. MiniLipoLaserTD: de 1 semana a 15 dias. Lipoabdominoplastia: geralmente de 30 a 45 dias."),
+ ("Cirurgia plástica é perigosa?", RISCO),
+ ("Existe um peso ideal para operar?", IMC),
+ ("Como é a cicatriz da abdominoplastia?", "É parecida com a da cesárea, só que mais extensa: normalmente vai de um ossinho do quadril até o outro."),
+ ("Como é o pagamento da cirurgia?", "À vista no Pix ou parcelado no cartão. As condições dependem da avaliação e do procedimento, e ficam no orçamento que você recebe na consulta."),
+]
+
+def home():
+    medico = {"@context": "https://schema.org", "@type": "Physician", "@id": BASE + "/#medico", "name": "Dr. Thiago Delgado",
+              "description": "Cirurgião plástico em Juiz de Fora, MG. CRM-MG 55287, RQE 41583.",
+              "medicalSpecialty": "https://schema.org/PlasticSurgery", "url": BASE + "/", "image": BASE + "/assets/img/compartilhar.jpg",
+              "priceRange": "Consulta R$ 1.200", "hasMap": GOOGLE, "sameAs": [INSTAGRAM],
+              "identifier": [{"@type": "PropertyValue", "propertyID": "CRM-MG", "value": "55287"}, {"@type": "PropertyValue", "propertyID": "RQE", "value": "41583"}],
+              "address": {"@type": "PostalAddress", "streetAddress": "Av. Presidente Itamar Franco, 4001, Centro Médico Monte Sinai, Torre Leste, sala 505",
+                          "addressLocality": "Juiz de Fora", "addressRegion": "MG", "postalCode": "36033-318", "addressCountry": "BR"},
+              "geo": {"@type": "GeoCoordinates", "latitude": -21.7814367, "longitude": -43.3645626},
+              "areaServed": ["Juiz de Fora", "Zona da Mata Mineira"], "openingHours": "Mo-Fr 09:00-17:00",
+              "memberOf": {"@type": "MedicalClinic", "name": "Clínica Lindomar Delgado"},
+              "availableService": [{"@type": "MedicalProcedure", "name": p["nome"], "url": f'{BASE}/{p["slug"]}'} for p in PROCS]}
+    linhas = "\n".join(f'''      <li>
+        <a class="caminho" href="{p["slug"]}.html">
+          <span class="caminho-queixa">{e(p["queixa"])}</span>
+          <div class="caminho-nome">
+            <h3>{e(p["nome"])}</h3>
+            <p>{e(p["resumo"])}</p>
+          </div>
+          <span class="caminho-ir">Ver como funciona</span>
+        </a>
+      </li>''' for p in PROCS)
+    mama, mini = POR_SLUG["protese-de-mama"], POR_SLUG["minilipolaser"]
+    itens_mama = [("De manhã", "Cirurgia com anestesia local e sedação leve, na maioria dos casos."), ("À tarde", "Você já está em casa."),
+                  ("Na mesma semana", "Confortável para voltar ao trabalho ou à faculdade."), ("10 a 15 dias", "De volta ao treino.")]
+    return head("Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora",
+                "Cirurgia plástica de mama e contorno corporal em Juiz de Fora, com o Dr. Thiago Delgado. Prótese de Mama Recuperação Rápida TD, MiniLipoLaserTD, mastopexia e lipoabdominoplastia. Atendimento particular.",
+                "", "Site do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora. Página inicial com procedimentos de mama e contorno corporal, como funciona a consulta, avaliações, a história de família, dúvidas frequentes e botão para agendar. Visual em azul-marinho, areia e dourado, com assinatura manuscrita.",
+                og_desc="Cirurgia plástica, uma história de família. Detalhes que transformam.", jsonld=[medico, faq_ld(FAQ_HOME)]) + f'''<body>
+
+{topo(home=True)}
+<main>
+
+<section class="abertura">
+  <div class="wrap">
+    <div class="abertura-texto">
+      <span class="assinatura" role="img" aria-label="Assinatura do Dr. Thiago Delgado"></span>
+      <h1>Detalhes que transformam</h1>
+      <p class="lede">Sou o Thiago, cirurgião plástico em Juiz de Fora. Cuido de mama e de contorno corporal com técnicas pensadas para você voltar logo à sua rotina, com segurança e atenção em cada etapa.</p>
+      <div class="acoes">
+        <a class="btn" href="agendar.html">Agendar consulta</a>
+        <a class="link" href="#procedimentos">Ver os procedimentos</a>
+      </div>
+      <p class="registro">Dr. Thiago Delgado, cirurgião plástico. CRM-MG 55287, RQE 41583. Atendimento particular.</p>
+    </div>
+    <figure class="abertura-foto">
+      {img("poltrona", "(max-width: 860px) 100vw, 45vw", lazy=False, prio=True)}
+    </figure>
+  </div>
+</section>
+
+<section class="secao" id="procedimentos">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>O que te incomoda hoje?</h2>
+      <p class="lede">Cada incômodo tem um caminho mais comum. A indicação certa para o seu caso eu defino com você, na consulta.</p>
+    </div>
+    <ul class="caminhos">
+{linhas}
+    </ul>
+  </div>
+</section>
+
+<section class="secao faixa" id="assinaturas">
+  <span class="monograma" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>Duas técnicas levam a minha assinatura</h2>
+      <p class="lede">As duas nasceram da mesma ideia: uma cirurgia bem planejada permite que você se recupere rápido e volte à sua vida.</p>
+    </div>
+    <div class="tecnicas">
+      <article class="tecnica">
+        <h3>Prótese de Mama Recuperação Rápida TD</h3>
+        {tempo(itens_mama)}
+        <a class="link" href="protese-de-mama.html">Conhecer a Prótese de Mama Recuperação Rápida TD</a>
+      </article>
+      <article class="tecnica">
+        <h3>MiniLipoLaserTD</h3>
+        {tempo(mini["itens"])}
+        <a class="link" href="minilipolaser.html">Conhecer a MiniLipoLaserTD</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="consulta">
+  <div class="wrap dupla topo-alinhado">
+    <figure class="alta">
+      {img("consultorio", "(max-width: 860px) 100vw, 46vw")}
+    </figure>
+    <div class="dupla-texto">
+      <h2>A consulta é onde tudo se define</h2>
+      <p>É uma conversa sem pressa. Eu escuto o que te incomoda, examino, mostro as opções e você sai com um plano feito para o seu caso.</p>
+      <ul class="inclui">
+        <li>Avaliação completa e exame físico</li>
+        <li>Bioimpedância</li>
+        <li>Simulação 3D, no caso de mama</li>
+        <li>Plano cirúrgico personalizado</li>
+        <li>Orçamento válido por 3 meses</li>
+      </ul>
+      {VALOR}
+      <p class="nota">A agenda costuma estar cheia para os próximos 3 a 4 meses.</p>
+      <a class="btn" href="agendar.html">Agendar consulta</a>
+    </div>
+  </div>
+</section>
+
+<section class="secao escura" id="seguranca">
+  <div class="wrap dupla estreita inverte">
+    <figure>
+      {img("cirurgia", "(max-width: 860px) 100vw, 36vw")}
+    </figure>
+    <div class="dupla-texto">
+      <h2>Segurança vem antes de tudo</h2>
+      <p>Cada cirurgia é planejada pensando primeiro na segurança. Opero no Hospital Monte Sinai, em Juiz de Fora, e na consulta eu te explico com calma cada etapa. A maioria das pacientes sai de lá bem mais tranquila.</p>
+      <p>Depois da cirurgia você não fica sozinha. A minha equipe acompanha a sua recuperação de perto, com suporte e atenção até a alta.</p>
+      <p class="citacao">A beleza e a saúde andam de mãos dadas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao avaliacoes" id="avaliacoes">
+  <div class="wrap">
+    <div class="nota-google">
+      <strong>{NOTA}</strong>
+      <span class="estrelas" role="img" aria-label="Nota {NOTA} de 5">{ESTRELA * 5}</span>
+    </div>
+    <div class="avaliacoes-texto">
+      <h2>O que dizem as pacientes</h2>
+      <p>São {AVALIACOES} avaliações no Google, com nota {NOTA}, em {NOTA_DATA}. Nelas, as pacientes falam de segurança, de uma equipe atenciosa e do acompanhamento depois da cirurgia.</p>
+      <a class="link" href="{GOOGLE}" target="_blank" rel="noopener">Ler as avaliações no Google</a>
+    </div>
+  </div>
+</section>
+
+<section class="secao areia" id="sobre">
+  <div class="wrap dupla estreita topo-alinhado">
+    <figure class="retrato">
+      {img("pai", "(max-width: 860px) 100vw, 36vw")}
+      <figcaption class="legenda">Com meu pai, o Dr. Lindomar Delgado, no centro cirúrgico.</figcaption>
+    </figure>
+    <div class="dupla-texto">
+      <h2>Cirurgia plástica, uma história de família</h2>
+      <p>Meu pai, o Dr. Lindomar Delgado, fundou a clínica onde eu atendo, e é ao lado dele que eu trabalho. Cuidar de pacientes é uma tradição na minha família.</p>
+      <p>O cuidado com cada paciente e a atenção aos detalhes que transformam vêm de casa. Gosto da frase que aparece atrás de nós nessa foto: o paciente não é só o paciente, ele é o amor de alguém.</p>
+      <p>Sigo estudando todos os dias para trazer o que existe de mais atual, sem abrir mão do que não muda: ética, gentileza, lealdade e humildade. Fora do centro cirúrgico, sou marido e pai, e não abro mão do tênis e do futebol.</p>
+      <p>Mais de 160 mil pessoas acompanham o meu dia a dia e os resultados das pacientes no Instagram. <a class="link" href="{INSTAGRAM}" target="_blank" rel="noopener">Ver o @drthiagodelgado</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="duvidas">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>Dúvidas que eu mais escuto</h2>
+    </div>
+    <div class="duvidas">
+{duvidas(FAQ_HOME)}
+    </div>
+  </div>
+</section>
+
+<section class="secao areia" id="artigos">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>Para ler com calma</h2>
+      <p class="lede">Respostas diretas para as perguntas mais pesquisadas.</p>
+    </div>
+    <ul class="caminhos">
+{lista_artigos(ARTIGOS[:3])}
+    </ul>
+    <p style="margin-top:1.6rem"><a class="link" href="artigos.html">Ver todos os artigos</a></p>
+  </div>
+</section>
+
+{FECHO.format(cls="", texto="Se você se reconheceu em alguma parte desta página, o próximo passo é simples: responder três perguntas rápidas e falar com a Tamires, da minha equipe, para marcar a sua consulta.")}
+</main>
+
+{rodape()}'''
+
+# ───────────────────────── Agendar e privacidade ─────────────────────────
+
+def agendar():
+    return head("Agendar consulta com o Dr. Thiago Delgado",
+                "Agende a sua consulta com o Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora. Três perguntas rápidas e você fala com a equipe pelo WhatsApp.",
+                "agendar", "Página de agendamento do site do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora. A pessoa responde três perguntas rápidas, vê o caminho mais comum para o caso e o valor da consulta, e abre o WhatsApp da equipe com a mensagem pronta. Visual em azul-marinho, areia e dourado.") + f'''<body>
+
+{topo(botao=False)}
+<main class="agenda areia">
+  <div class="wrap" id="pre-avaliacao">
+    <div class="cabeca" style="margin-bottom:0">
+      <h1>Vamos marcar a sua consulta</h1>
+      <p class="lede">Três perguntas rápidas, para a Tamires já receber o seu caso organizado.</p>
+    </div>
+
+    <div class="progresso" aria-hidden="true"><span style="width:0%"></span></div>
+    <p class="passo-info" aria-live="polite">Pergunta 1 de 3</p>
+
+    <div class="pergunta">
+      <noscript>
+        <p>Para responder as perguntas, ative o JavaScript do navegador. Se preferir, fale direto com a Tamires:</p>
+        <p><a class="btn btn-zap" href="https://api.whatsapp.com/send?phone=5532991445357&amp;text=Ol%C3%A1%2C%20Tamires!%20Vim%20pelo%20site%20do%20Dr.%20Thiago%2C%20vi%20o%20valor%20da%20consulta%20(R%24%201.200)%20e%20quero%20agendar.">Falar com a Tamires no WhatsApp</a></p>
+      </noscript>
+    </div>
+
+    <div class="resultado" hidden>
+      <p class="indicacao" tabindex="-1"></p>
+      <p>A indicação certa só sai na consulta, depois da avaliação e do exame.</p>
+      <dl class="resumo">
+        <div><dt>O que te incomoda</dt><dd data-queixa></dd></div>
+        <div><dt>Quando pensa em realizar</dt><dd data-quando></dd></div>
+      </dl>
+      <div class="valor" style="background:var(--papel)">
+        <strong>R$ 1.200</strong>
+        <p>É o valor da consulta, presencial em Juiz de Fora ou online. Inclui avaliação completa, bioimpedância, simulação 3D no caso de mama, plano cirúrgico e orçamento válido por 3 meses.</p>
+        <p>Pode ser dividida em duas vezes: metade no agendamento e metade até uma semana antes. Cartão ou Pix. Atendimento particular, sem convênios.</p>
+      </div>
+      <p data-antecedencia hidden>A agenda costuma estar cheia para os próximos 3 a 4 meses, então vale conversar com antecedência.</p>
+      <a class="btn btn-zap" data-zap href="#" target="_blank" rel="noopener">Falar com a Tamires no WhatsApp</a>
+      <p class="nota">A Tamires responde de segunda a sexta, das 9h às 17h. Fora desse horário, ela te responde no próximo dia útil.</p>
+      <button class="voltar" type="button" data-refazer>Refazer as perguntas</button>
+    </div>
+  </div>
+</main>
+
+{rodape(barra=False)}'''
+
+def privacidade():
+    return head("Privacidade e cookies do site",
+                "Como o site do Dr. Thiago Delgado trata os seus dados e os cookies de medição.",
+                "politica-de-privacidade", "Página de privacidade e cookies do site do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora. Explica o que o site coleta, como funcionam os cookies de medição da Meta e como mudar a escolha. Texto simples em azul-marinho sobre fundo claro.") + f'''<body>
+
+{topo()}
+<main>
+<section class="secao">
+  <div class="wrap">
+    <div class="texto-longo">
+      <h1>Privacidade e cookies</h1>
+      <p>Este site é do Dr. Thiago Delgado, cirurgião plástico (CRM-MG 55287, RQE 41583), que atende na Clínica Lindomar Delgado, em Juiz de Fora, MG.</p>
+
+      <h2>O que o site coleta</h2>
+      <p>O site não tem cadastro nem formulário que envie dados para nós. As respostas das perguntas de agendamento ficam só no seu navegador e entram na mensagem de WhatsApp que você mesma decide enviar.</p>
+
+      <h2>Cookies de medição</h2>
+      <p>Se você aceitar, o site usa o pixel da Meta (Facebook e Instagram) para contar visitas, saber quantas pessoas clicaram para falar pelo WhatsApp e mostrar anúncios mais adequados. Se você recusar, o pixel não é carregado e o site funciona do mesmo jeito.</p>
+      <p><button class="btn btn-linha" type="button" data-cookies="rever">Mudar minha escolha de cookies</button></p>
+
+      <h2>WhatsApp</h2>
+      <p>Ao falar com a equipe pelo WhatsApp, os dados da conversa são usados para o seu atendimento e agendamento e para a comunicação da clínica com você, o que pode incluir anúncios.</p>
+
+      <h2>Seus direitos</h2>
+      <p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento, pelo WhatsApp da equipe ou pelo telefone da clínica, (32) 3211-3800.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+{rodape()}'''
+
+
+# ───────────────────────── Artigos ─────────────────────────
+
+def pagina_artigo(a):
+    url = f'{BASE}/{a["slug"]}'
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "inLanguage": "pt-BR",
+           "datePublished": DATA, "dateModified": DATA, "mainEntityOfPage": url, "image": BASE + "/assets/img/compartilhar.jpg",
+           "author": {"@id": BASE + "/#medico"}, "publisher": {"@id": BASE + "/#medico"}}]
+    busca = ('Artigo do site do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, que responde a pergunta do título de forma direta, '
+             'com resumo no topo, explicação por tópicos e botão para agendar consulta. Texto em azul-marinho sobre fundo claro.')
+    tab = ""
+    if a.get("tabela"):
+        cab, linhas = a["tabela"]
+        tab = ('<div class="tabela-rolo"><table class="tabela">\n<thead><tr>' + "".join(f"<th>{e(c)}</th>" for c in cab) + "</tr></thead>\n<tbody>\n"
+               + "\n".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in l) + "</tr>" for l in linhas) + "\n</tbody></table></div>")
+    def par(t):
+        return f"      <p>{t.replace('GOOGLE_URL', GOOGLE)}</p>" if t.startswith("<a ") else f"      <p>{e(t)}</p>"
+    corpo = "\n".join(f'      <h2>{e(h)}</h2>\n' + "\n".join(par(t) for t in ps) for h, ps in a["secoes"])
+    rel = ""
+    if a["outros"]:
+        rel = ('      <h2>Páginas relacionadas</h2>\n      <div class="outros">\n'
+               + "\n".join(f'        <a class="link" href="{s}.html">{e(POR_SLUG[s]["nome"])}</a>' for s in a["outros"]) + "\n      </div>")
+    return head(a["h1"], a["desc"], a["slug"], busca, og_desc=a["resumo"], jsonld=ld, tipo="article") + f'''<body>
+
+{topo()}
+<main>
+<article class="secao artigo">
+  <div class="wrap">
+    <div class="texto-longo">
+      <p class="trilha"><a href="index.html">Início</a> / <a href="artigos.html">Artigos</a></p>
+      <h1>{e(a["h1"])}</h1>
+      <p class="nota">Por Dr. Thiago Delgado, cirurgião plástico, CRM-MG 55287, RQE 41583. Atualizado em {DATA_TEXTO}.</p>
+      <p class="resumo-artigo">{e(a["resumo"])}</p>
+      {tab}
+{corpo}
+{rel}
+      <div class="valor" style="margin-top:1.5rem">
+        <p>A indicação certa para o seu caso sai na consulta, depois da avaliação e do exame.</p>
+        <p><a class="btn" href="agendar.html">Agendar consulta</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+</main>
+
+{rodape()}'''
+
+def lista_artigos(itens):
+    return "\n".join(f'''      <li>
+        <a class="caminho duas" href="{a["slug"]}.html">
+          <div class="caminho-nome">
+            <h3>{e(a["h1"])}</h3>
+            <p>{e(a["resumo"])}</p>
+          </div>
+          <span class="caminho-ir">Ler</span>
+        </a>
+      </li>''' for a in itens)
+
+def indice_artigos():
+    return head("Artigos do Dr. Thiago Delgado sobre cirurgia plástica",
+                "Respostas diretas do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, para as dúvidas mais pesquisadas sobre prótese de mama, mastopexia, mini lipo, abdominoplastia e consulta.",
+                "artigos", "Índice dos artigos do site do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora. Lista de perguntas frequentes sobre mama, abdome, recuperação, consulta e valores, cada uma com um resumo e link para o texto completo. Visual em azul-marinho, areia e dourado.") + f'''<body>
+
+{topo()}
+<main>
+<section class="secao">
+  <div class="wrap">
+    <div class="cabeca">
+      <h1>Artigos</h1>
+      <p class="lede">Respostas diretas para as dúvidas que eu mais escuto no consultório e que as pessoas mais pesquisam.</p>
+    </div>
+    <ul class="caminhos">
+{lista_artigos(ARTIGOS)}
+    </ul>
+  </div>
+</section>
+</main>
+
+{rodape()}'''
+
+# ───────────────────────── Saída ─────────────────────────
+
+paginas = {"index.html": home(), "agendar.html": agendar(), "politica-de-privacidade.html": privacidade(), "artigos.html": indice_artigos()}
+for a in ARTIGOS:
+    paginas[a["slug"] + ".html"] = pagina_artigo(a)
+for p in PROCS:
+    paginas[p["slug"] + ".html"] = pagina_proc(p)
+for nome, conteudo in paginas.items():
+    (OUT / nome).write_text(conteudo, encoding="utf-8")
+
+urls = [""] + [p["slug"] for p in PROCS] + ["artigos"] + [a["slug"] for a in ARTIGOS] + ["agendar", "politica-de-privacidade"]
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{BASE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /_fonte/\nDisallow: /_conteudo/\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+print("páginas:", ", ".join(paginas))

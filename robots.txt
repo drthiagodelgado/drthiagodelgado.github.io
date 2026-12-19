@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_fonte/
+Disallow: /_conteudo/
+
+Sitemap: https://drthiagodelgado.com.br/sitemap.xml
