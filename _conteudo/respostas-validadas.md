@@ -44,3 +44,6 @@ Fonte única para textos clínicos do site. Cada item foi dito por ele. Não acr
 - R$ 1.200, presencial em Juiz de Fora ou online. Em duas vezes: metade no agendamento, metade até uma semana antes. Cartão ou Pix. Particular, sem convênios.
 - Inclui avaliação completa, exame físico, bioimpedância, simulação 3D (mama), plano cirúrgico e orçamento válido por 3 meses.
 - Agenda: cheia para os próximos 3 a 4 meses. Agendamento com a Tamires, WhatsApp, segunda a sexta, 9h às 17h.
+
+## Pacientes de fora
+- Mais de 70% das pacientes vêm de fora de Juiz de Fora, de outras cidades e regiões. (19/12/2026)
