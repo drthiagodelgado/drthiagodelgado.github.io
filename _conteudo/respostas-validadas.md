@@ -25,12 +25,13 @@ Fonte única para textos clínicos do site. Cada item foi dito por ele. Não acr
 ## Lipoabdominoplastia e diástase
 - Trata gordura e retira excesso de pele. Cicatriz como a da cesárea, mais extensa, de um ossinho do quadril ao outro.
 - Alta no mesmo dia ou na manhã seguinte. Treino: geralmente 30 a 45 dias.
-- Diástase: qualquer tamanho pode ser corrigido quando há necessidade; por vídeo (MILA, Minimal Invasive Lipoabdominoplasty, três furinhos na linha da cesárea), pela abdominoplastia clássica ou pela cicatriz da cesárea. (19/12/2026)
+- Diástase: de 1 a 10 centímetros dá para corrigir, quando há necessidade; o tamanho depende do que for avaliado no ultrassom. Por vídeo (MILA, Minimal Invasive Lipoabdominoplasty, três furinhos na linha da cesárea), pela abdominoplastia clássica ou pela cicatriz da cesárea. (19/12/2026)
 - IMC de referência: abaixo de 28, inclusive pós-bariátrica.
 
 ## Quantum e Morpheus
 - Estimulam a retração da pele. Para flacidez sem excesso de pele. Não retiram gordura nem corrigem diástase.
-- PENDENTE: anestesia e volta à rotina.
+- Anestesia: local com sedação; o Morpheus também pode ser só com anestesia local; podem ser feitos junto com outro procedimento, como a MiniLipoLaserTD. (19/12/2026)
+- Volta à rotina: no dia seguinte ou até uma semana depois, conforme a evolução da paciente e a área tratada. (19/12/2026)
 
 ## Enxerto glúteo
 - Gordura retirada de outra região com a MiniLipoLaserTD, preparada e colocada no bumbum.

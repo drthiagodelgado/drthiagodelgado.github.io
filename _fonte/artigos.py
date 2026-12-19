@@ -182,12 +182,13 @@ ARTIGOS += [
  dict(
   slug="diastase-qual-tamanho-precisa-operar",
   h1="Diástase: qual tamanho precisa operar?",
-  desc="Qualquer tamanho de diástase pode ser corrigido quando há necessidade, por vídeo (MILA), pela abdominoplastia ou pela cicatriz da cesárea. Explica o Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora.",
-  resumo="Qualquer tamanho de diástase pode ser corrigido, quando há necessidade. O que muda é a forma: por vídeo, na MILA, pela abdominoplastia clássica ou até pela cicatriz da cesárea.",
+  desc="Diástases de 1 a 10 centímetros podem ser corrigidas: por vídeo (MILA), pela abdominoplastia ou pela cicatriz da cesárea. Explica o Dr. Thiago Delgado, em Juiz de Fora.",
+  resumo="Diástases de 1 a 10 centímetros podem ser corrigidas, quando há necessidade. O tamanho depende do que for avaliado no ultrassom. O que muda é a forma: por vídeo, na MILA, pela abdominoplastia clássica ou até pela cicatriz da cesárea.",
   tabela=(["Forma de corrigir", "Como é feita"],
           [["MILA", "Por vídeo, com três furinhos na linha da cicatriz da cesárea"], ["Abdominoplastia clássica", "Pela cicatriz da abdominoplastia, junto com a retirada de pele"], ["Pela cicatriz da cesárea", "Aproveitando a cicatriz que já existe"]]),
   secoes=[
    ("O que é diástase", ["É o afastamento dos músculos do abdome. A MiniLipoLaserTD e as tecnologias de retração de pele não corrigem diástase."]),
+   ("Como o tamanho é medido", ["O tamanho da diástase depende do que for avaliado no ultrassom. De 1 a 10 centímetros, a gente consegue corrigir."]),
    ("Como eu escolho a forma", ["Depende do que mais existe no seu abdome: gordura, flacidez ou sobra de pele. Na consulta eu examino e te explico qual caminho se aplica ao seu caso."]),
   ],
   outros=["lipoabdominoplastia", "minilipolaser"],
