@@ -5,6 +5,7 @@ import json, html, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from artigos import ARTIGOS, DATA, DATA_TEXTO, CFM
+from casos import CASOS
 
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
 BASE = "https://drthiagodelgado.com.br"
@@ -365,6 +366,33 @@ PROCS = [
 ]
 POR_SLUG = {p["slug"]: p for p in PROCS}
 
+def antes_depois(slug):
+    """Seção de antes e depois de uma página de procedimento (vazia se não houver casos)."""
+    casos = CASOS.get(slug, [])
+    if not casos:
+        return ""
+    cartoes = []
+    for base, legenda, larg, alt in casos:
+        fotos = "".join(
+            f'\n        <div><img src="assets/img/casos/{base}-{q}.jpg" alt="{rot}: {e(legenda)}" width="{larg}" height="{alt}" loading="lazy" decoding="async"><span>{rot}</span></div>'
+            for q, rot in (("antes", "Antes"), ("depois", "Depois")))
+        cartoes.append(f'      <figure class="caso">\n        <div class="par">{fotos}\n        </div>\n        <figcaption>{e(legenda)}</figcaption>\n      </figure>')
+    return f'''
+<section class="secao areia" id="antes-e-depois">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>Antes e depois</h2>
+      <p class="lede">Casos de pacientes que eu operei. Cada corpo responde de um jeito, e o que dá para esperar no seu caso eu te mostro na consulta.</p>
+    </div>
+    <div class="casos">
+{chr(10).join(cartoes)}
+    </div>
+    <p class="nota" style="margin-top:2rem">Resultados variam de pessoa para pessoa. Imagens publicadas com consentimento.</p>
+  </div>
+</section>
+'''
+
+
 def pagina_proc(p):
     ld = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": p["nome"], "url": f'{BASE}/{p["slug"]}', "inLanguage": "pt-BR",
            "about": {"@type": "MedicalProcedure", "name": p["nome"], "alternateName": p["alt"], "bodyLocation": p["local"]},
@@ -426,7 +454,7 @@ def pagina_proc(p):
     {miolo}{nota}
   </div>
 </section>
-
+{antes_depois(p["slug"])}
 <section class="secao" id="consulta">
   <div class="wrap dupla topo-alinhado">
     <figure class="alta">
