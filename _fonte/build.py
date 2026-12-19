@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Gera as páginas do site drthiagodelgado.com.br em /home/claude/site.
 Os textos ficam aqui; o visual fica em assets/site.css e o comportamento em assets/site.js."""
-import json, html, sys
+import json, html, re, sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from artigos import ARTIGOS, DATA, DATA_TEXTO, CFM
@@ -12,6 +14,8 @@ BASE = "https://drthiagodelgado.com.br"
 GOOGLE = "https://www.google.com/maps/search/?api=1&query=Dr.+Thiago+Delgado+Cirurgi%C3%A3o+Pl%C3%A1stico&query_place_id=ChIJp6fsM_CbmAARTK-MwB7rGOc"
 NOTA, AVALIACOES, NOTA_DATA = "5,0", "61", "dezembro de 2026"
 INSTAGRAM = "https://www.instagram.com/drthiagodelgado/"
+TELEFONE = "+55 32 99144-5357"  # WhatsApp da Tamires, o mesmo do perfil do Google e do Instagram
+HOJE = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
 ENDERECO = "Centro Médico Monte Sinai, Torre Leste, sala 505<br>Av. Presidente Itamar Franco, 4001, Cascatinha<br>Juiz de Fora, MG"
 
 FOTOS = {
@@ -41,6 +45,7 @@ def head(titulo, desc, caminho, busca, og_desc=None, jsonld=(), tipo="website"):
 <title>{e(titulo)}</title>
 <meta name="claude:search" content="{e(busca)}">
 <meta name="description" content="{e(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{tipo}">
 <meta property="og:locale" content="pt_BR">
@@ -115,6 +120,11 @@ def rodape(barra=True):
 </body>
 </html>
 '''
+
+def trilha_ld(*itens):
+    """BreadcrumbList: itens são pares (nome, caminho)."""
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": BASE + "/" + c} for i, (n, c) in enumerate(itens, 1)]}
 
 def duvidas(lista):
     return "\n".join(f'      <details>\n        <summary>{e(q)}</summary>\n        <p>{e(a)}</p>\n      </details>' for q, a in lista)
@@ -411,7 +421,8 @@ def caso_no_artigo(slugs):
 def pagina_proc(p):
     ld = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": p["nome"], "url": f'{BASE}/{p["slug"]}', "inLanguage": "pt-BR",
            "about": {"@type": "MedicalProcedure", "name": p["nome"], "alternateName": p["alt"], "bodyLocation": p["local"]},
-           "author": {"@id": BASE + "/#medico"}}, faq_ld(p["faq"])]
+           "author": {"@id": BASE + "/#medico"}}, faq_ld(p["faq"]),
+          trilha_ld(("Início", ""), ("Procedimentos", "#procedimentos"), (p["nome"], p["slug"]))]
     busca = (f'Página do procedimento {p["nome"]} no site do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora. '
              'Explica para quem é, como funciona a recuperação, como é a consulta e as dúvidas mais comuns, com botão para agendar. Visual em azul-marinho, areia e dourado.')
     chave, pos = p["foto"]
@@ -521,6 +532,7 @@ FAQ_HOME = [
  ("Você atende por plano de saúde?", "Não. O atendimento é particular, tanto na consulta quanto na cirurgia."),
  ("Quanto custa a consulta e como é o pagamento?", "A consulta custa R$ 1.200, presencial em Juiz de Fora ou online. Pode ser dividida em duas vezes: metade no agendamento, para reservar a data, e metade até uma semana antes. Cartão ou Pix."),
  ("A consulta pode ser online?", "Pode. A primeira consulta pode ser presencial, em Juiz de Fora, ou online."),
+ ("Moro em outra cidade. Como funciona?", "A primeira consulta pode ser presencial, em Juiz de Fora, ou online. A cirurgia é feita em Juiz de Fora, no Hospital Monte Sinai. Na prótese de mama e na MiniLipoLaserTD, a alta é no mesmo dia."),
  ("Quanto tempo de espera para consulta?", "A agenda costuma estar cheia para os próximos 3 a 4 meses. Quanto antes você marcar, antes consegue a sua data."),
  ("Em quanto tempo eu volto a treinar?", "Depende do procedimento. Prótese de mama e mastopexia: de 10 a 15 dias. MiniLipoLaserTD: de 1 semana a 15 dias. Lipoabdominoplastia: geralmente de 30 a 45 dias."),
  ("Cirurgia plástica é perigosa?", RISCO),
@@ -533,7 +545,7 @@ def home():
     medico = {"@context": "https://schema.org", "@type": "Physician", "@id": BASE + "/#medico", "name": "Dr. Thiago Delgado",
               "description": "Cirurgião plástico em Juiz de Fora, MG. CRM-MG 55287, RQE 41583.",
               "medicalSpecialty": "https://schema.org/PlasticSurgery", "url": BASE + "/", "image": BASE + "/assets/img/compartilhar.jpg",
-              "priceRange": "Consulta R$ 1.200", "hasMap": GOOGLE, "sameAs": [INSTAGRAM],
+              "priceRange": "Consulta R$ 1.200", "telephone": TELEFONE, "hasMap": GOOGLE, "sameAs": [INSTAGRAM],
               "identifier": [{"@type": "PropertyValue", "propertyID": "CRM-MG", "value": "55287"}, {"@type": "PropertyValue", "propertyID": "RQE", "value": "41583"}],
               "address": {"@type": "PostalAddress", "streetAddress": "Av. Presidente Itamar Franco, 4001, Centro Médico Monte Sinai, Torre Leste, sala 505",
                           "addressLocality": "Juiz de Fora", "addressRegion": "MG", "postalCode": "36033-318", "addressCountry": "BR"},
@@ -541,6 +553,8 @@ def home():
               "areaServed": ["Juiz de Fora", "Zona da Mata Mineira"], "openingHours": "Mo-Fr 09:00-17:00",
               "memberOf": {"@type": "MedicalClinic", "name": "Clínica Lindomar Delgado"},
               "availableService": [{"@type": "MedicalProcedure", "name": p["nome"], "url": f'{BASE}/{p["slug"]}'} for p in PROCS]}
+    site = {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "Dr. Thiago Delgado",
+            "alternateName": "Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora", "inLanguage": "pt-BR", "publisher": {"@id": BASE + "/#medico"}}
     linhas = "\n".join(f'''      <li>
         <a class="caminho" href="{p["slug"]}.html">
           <span class="caminho-queixa">{e(p["queixa"])}</span>
@@ -554,10 +568,10 @@ def home():
     mama, mini = POR_SLUG["protese-de-mama"], POR_SLUG["minilipolaser"]
     itens_mama = [("De manhã", "Cirurgia com anestesia local e sedação leve, na maioria dos casos."), ("À tarde", "Você já está em casa."),
                   ("Na mesma semana", "Confortável para voltar ao trabalho ou à faculdade."), ("10 a 15 dias", "De volta ao treino.")]
-    return head("Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora",
+    return head("Cirurgião plástico em Juiz de Fora | Dr. Thiago Delgado",
                 "Cirurgia plástica de mama e contorno corporal em Juiz de Fora, com o Dr. Thiago Delgado. Prótese de Mama Recuperação Rápida TD, MiniLipoLaserTD, mastopexia e lipoabdominoplastia. Atendimento particular.",
                 "", "Site do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora. Página inicial com procedimentos de mama e contorno corporal, como funciona a consulta, avaliações, a história de família, dúvidas frequentes e botão para agendar. Visual em azul-marinho, areia e dourado, com assinatura manuscrita.",
-                og_desc="Cirurgia plástica, uma história de família. Detalhes que transformam.", jsonld=[medico, faq_ld(FAQ_HOME)]) + f'''<body>
+                og_desc="Cirurgia plástica, uma história de família. Detalhes que transformam.", jsonld=[medico, site, faq_ld(FAQ_HOME)]) + f'''<body>
 
 {topo(home=True)}
 <main>
@@ -566,7 +580,7 @@ def home():
   <div class="wrap">
     <div class="abertura-texto">
       <span class="assinatura" role="img" aria-label="Assinatura do Dr. Thiago Delgado"></span>
-      <h1>Detalhes que transformam</h1>
+      <h1><span class="olho">Cirurgia plástica em Juiz de Fora</span> Detalhes que transformam</h1>
       <p class="lede">Sou o Thiago, cirurgião plástico em Juiz de Fora. Cuido de mama e de contorno corporal com técnicas pensadas para você voltar logo à sua rotina, com segurança e atenção em cada etapa.</p>
       <div class="acoes">
         <a class="btn" href="agendar.html">Agendar consulta</a>
@@ -802,7 +816,8 @@ def pagina_artigo(a):
     url = f'{BASE}/{a["slug"]}'
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "inLanguage": "pt-BR",
            "datePublished": data, "dateModified": data, "mainEntityOfPage": url, "image": BASE + "/assets/img/compartilhar.jpg",
-           "author": {"@id": BASE + "/#medico"}, "publisher": {"@id": BASE + "/#medico"}}]
+           "author": {"@id": BASE + "/#medico"}, "publisher": {"@id": BASE + "/#medico"}},
+          trilha_ld(("Início", ""), ("Artigos", "artigos"), (a["h1"], a["slug"]))]
     busca = ('Artigo do site do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, que responde a pergunta do título de forma direta, '
              'com resumo no topo, explicação por tópicos e botão para agendar consulta. Texto em azul-marinho sobre fundo claro.')
     tab = ""
@@ -883,11 +898,17 @@ for a in ARTIGOS:
     paginas[a["slug"] + ".html"] = pagina_artigo(a)
 for p in PROCS:
     paginas[p["slug"] + ".html"] = pagina_proc(p)
-for nome, conteudo in paginas.items():
-    (OUT / nome).write_text(conteudo, encoding="utf-8")
+def links_limpos(s):
+    """Links internos sem .html, iguais ao canonical e ao sitemap, para o Google ver um endereço só por página."""
+    s = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: 'href="/' + (m.group(1) or "") + '"', s)
+    return re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', lambda m: 'href="/' + m.group(1) + (m.group(2) or "") + '"', s)
 
+for nome, conteudo in paginas.items():
+    (OUT / nome).write_text(links_limpos(conteudo), encoding="utf-8")
+
+datas = {a["slug"]: max(a.get("data", DATA), a.get("atualizado", "")) for a in ARTIGOS}
 urls = [""] + [p["slug"] for p in PROCS] + ["artigos"] + [a["slug"] for a in ARTIGOS] + ["agendar", "politica-de-privacidade"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{BASE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    + "".join(f"  <url><loc>{BASE}/{u}</loc><lastmod>{datas.get(u, HOJE)}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /_fonte/\nDisallow: /_conteudo/\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
 print("páginas:", ", ".join(paginas))

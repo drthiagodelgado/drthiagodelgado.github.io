@@ -6,12 +6,13 @@ RAIZ = Path(__file__).resolve().parent.parent
 os.chdir(RAIZ)
 erros = []
 PROIBIDAS = ["perfeita", "perfeito", "garantido", "garantida", "o melhor cirurgião", "o melhor médico", "a melhor clínica", "o melhor da região", "único", "única"]
-for f in sorted(glob.glob("*.html")):
+for f in sorted(f for f in glob.glob("*.html") if not f.startswith("google")):
     s = open(f, encoding="utf-8").read()
     for h in set(re.findall(r'href="([^"#]+)', s)):
         if h.startswith(("http", "mailto", "tel")):
             continue
-        if not os.path.exists(h):
+        alvo = "index.html" if h == "/" else (h[1:] + ".html" if h.startswith("/") else h)
+        if not os.path.exists(alvo):
             erros.append(f"{f}: link quebrado para {h}")
     for bloco in re.findall(r'<script type="application/ld\+json">\n(.*?)\n</script>', s, flags=re.S):
         try:

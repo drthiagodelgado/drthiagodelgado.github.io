@@ -16,3 +16,9 @@ Site estático de https://drthiagodelgado.com.br, servido pelo GitHub Pages a pa
 3. Não mostrar valor de cirurgia. O valor da consulta (R$ 1.200) pode aparecer.
 4. Palavras proibidas: "perfeita", "garantido", "o melhor", "único".
 5. Um artigo por pergunta, com a resposta direta no resumo.
+
+## Google
+
+- `google0a0918ebaaa9f6ee.html` é o arquivo de verificação do Google Search Console. Não apagar.
+- Os links internos saem sem `.html` (iguais ao canonical e ao sitemap). O `build.py` faz essa troca na saída.
+- O `sitemap.xml` é gerado pelo `build.py`, com a data de cada página.
