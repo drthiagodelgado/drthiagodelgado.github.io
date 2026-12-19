@@ -97,8 +97,55 @@ legenda:
 > E a verdade é que muitas vezes acontece exatamente o contrário. Quando existe confiança, informação clara e uma equipe preparada… a paciente chega tranquila.
 > Não é só sobre cirurgia… é sobre cuidado, acolhimento e fazer cada pessoa se sentir segura em um momento tão importante da vida.
 
-## Próximos a coletar (ainda sem legenda)
-- https://www.instagram.com/reel/DXcmFOsDx0E/ (nem toda barriga se resolve só tirando gordura)
-- https://www.instagram.com/reel/DgxbUWdtB4B/ (30 dias de MiniLipoLaserTD)
-- https://www.instagram.com/reel/DKrPssaRjQp/ (MiniLipoLaser sem internação)
-- https://www.instagram.com/reel/DZvlrJZj11Y/ (a fase da transformação que quase ninguém comenta)
+## Volta à rotina depois da MiniLipoLaserTD
+link: https://www.instagram.com/reel/DKrPssaRjQp/
+status: pendente
+pergunta sugerida: Em quantos dias volto ao trabalho depois da mini lipo?
+observação: é o post de maior alcance do perfil. Não citar o nome nem a profissão da paciente; usar só as informações gerais do procedimento.
+legenda:
+> MiniLipoLaser, sem internação e volta à rotina em 1 a 3 dias?
+> Imagina fazer um procedimento e estar de volta à sua rotina em apenas 72 horas… Essa é a realidade da MiniLipoLaser, ideal para eliminar a gordura localizada sem precisar parar a vida.
+> Esse é o maior medo de muitas mulheres. "A cirurgia vai me afastar do trabalho? Vai doer muito? E se eu precisar ficar internada?" E eu entendo. O receio é legítimo.
+> Fizemos o procedimento no hospital, com toda segurança. Anestesia local com sedação, nada de internação. Em 50 minutos, retiramos o excesso de gordura que tanto a incomodava. E em apenas 2 dias ela já estava trabalhando novamente.
+> A cicatriz é mínima e o retorno à rotina é leve. A retirada da gordura é rapidamente percebida. O resultado final leva tempo, necessita drenagens e cuidados básicos.
+
+## Nem toda barriga se resolve só tirando gordura
+link: https://www.instagram.com/reel/DXcmFOsDx0E/
+status: pendente
+pergunta sugerida: Lipo resolve a barriga ou preciso de abdominoplastia?
+legenda:
+> Nem toda barriga se resolve só tirando gordura, essa é a verdade.
+> Muitas pacientes chegam até nós achando que o incômodo no abdômen é apenas gordura localizada. E sim… às vezes é.
+> Mas em muitos casos existem outros detalhes importantes que fazem total diferença no resultado: pele em excesso, flacidez e até a famosa diástase.
+> A diástase é o afastamento da musculatura do abdômen e pode acontecer principalmente após gestação ou mudanças maiores de peso. Ela costuma deixar a barriga mais projetada, mesmo em mulheres que se cuidam e são magras.
+> É por isso que avaliar bem cada caso é tão importante. Porque quando tratamos só a gordura e ignoramos o restante, muitas vezes a paciente continua incomodada.
+> Na Lipoabdominoplastia conseguimos tratar o abdômen de forma mais completa. Fazemos a lipo no abdômen como um todo, retiramos toda pele excedente e, se houver diástase, também corrigimos a musculatura no mesmo procedimento.
+> Ou seja… em algumas pacientes o que falta não é "mais lipo". É escolher a cirurgia certa para aquilo que realmente incomoda.
+> Sempre digo nas consultas: cada corpo conta uma história diferente.
+
+## O que dá para ver com 30 dias de MiniLipoLaserTD
+link: https://www.instagram.com/reel/DgxbUWdtB4B/
+status: pendente
+pergunta sugerida: Com 30 dias de mini lipo já dá para ver resultado?
+observação: não descrever a paciente; usar só o que vale para qualquer caso.
+legenda:
+> Será que com apenas 30 dias de MiniLipoLaserTD já conseguimos perceber algumas mudanças?
+> Mesmo com o inchaço, já conseguimos perceber um contorno mais evidente nessa região.
+> E um detalhe que acho muito legal nessa técnica é o tamanho das incisões. São tão pequenininhas que já estão bem discretas!
+> Mas lembrem-se: são apenas 30 dias de procedimento! É natural que ainda exista um certo grau de inchaço nessa fase. O organismo precisa de tempo, e cada paciente tem o seu próprio ritmo de recuperação.
+
+## Naturalidade: a fase que quase ninguém comenta
+link: https://www.instagram.com/reel/DZvlrJZj11Y/
+status: pendente
+pergunta sugerida: Já emagreci e me cuido: faz sentido pensar em cirurgia plástica agora?
+legenda:
+> Existe uma fase da transformação que quase ninguém comenta...
+> Muitas mulheres imaginam que o momento mais difícil é começar. Começar a dieta, os exercícios, começar a cuidar de si...
+> Mas na minha experiência existe uma etapa que costuma ser ainda mais desafiadora. A fase em que você já conquistou muita coisa mas ainda sente que algo não está totalmente alinhado com a imagem que vê no espelho.
+> Quem vive aquele corpo todos os dias enxerga detalhes que ninguém mais percebe.
+> Muitas pacientes chegam ao consultório depois de uma grande mudança de vida. E frequentemente me dizem algo parecido: "Quero apenas me reconhecer melhor quando me olhar no espelho."
+> Talvez seja exatamente por isso que a palavra que mais escuto nas consultas seja naturalidade.
+> Cirurgia Plástica também é uma decisão emocional, construída em cada conversa, em cada dúvida esclarecida e em cada detalhe do cuidado.
+
+## Próxima coleta
+Quando restarem 3 posts pendentes ou menos, abrir o perfil no Chrome do Dr. Thiago e colher os posts novos com legenda informativa (perguntas respondidas, explicações de procedimento). Evitar posts que sejam só depoimento ou só antes e depois.
