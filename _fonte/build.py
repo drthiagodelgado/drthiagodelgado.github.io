@@ -366,17 +366,22 @@ PROCS = [
 ]
 POR_SLUG = {p["slug"]: p for p in PROCS}
 
+def par_fotos(caso, prio=False):
+    """As duas fotos de um caso, lado a lado, cada uma com o seu rótulo."""
+    base, legenda, prop, r1, r2, d1, d2 = caso
+    extra = ' fetchpriority="high"' if prio else ' loading="lazy" decoding="async"'
+    fotos = "".join(
+        f'\n        <div><img src="assets/img/casos/{base}-{q}.jpg" alt="{e(rot)}: {e(legenda)}" width="{d[0]}" height="{d[1]}"{extra}><span>{e(rot)}</span></div>'
+        for q, rot, d in (("antes", r1, d1), ("depois", r2, d2)))
+    return f'<div class="par" style="--prop:{prop}">{fotos}\n        </div>'
+
+
 def antes_depois(slug):
     """Seção de antes e depois de uma página de procedimento (vazia se não houver casos)."""
     casos = CASOS.get(slug, [])
     if not casos:
         return ""
-    cartoes = []
-    for base, legenda, larg, alt in casos:
-        fotos = "".join(
-            f'\n        <div><img src="assets/img/casos/{base}-{q}.jpg" alt="{rot}: {e(legenda)}" width="{larg}" height="{alt}" loading="lazy" decoding="async"><span>{rot}</span></div>'
-            for q, rot in (("antes", "Antes"), ("depois", "Depois")))
-        cartoes.append(f'      <figure class="caso">\n        <div class="par">{fotos}\n        </div>\n        <figcaption>{e(legenda)}</figcaption>\n      </figure>')
+    cartoes = "\n".join(f'      <figure class="caso">\n        {par_fotos(c)}\n        <figcaption>{e(c[1])}</figcaption>\n      </figure>' for c in casos)
     return f'''
 <section class="secao areia" id="antes-e-depois">
   <div class="wrap">
@@ -385,12 +390,22 @@ def antes_depois(slug):
       <p class="lede">Casos de pacientes que eu operei. Cada corpo responde de um jeito, e o que dá para esperar no seu caso eu te mostro na consulta.</p>
     </div>
     <div class="casos">
-{chr(10).join(cartoes)}
+{cartoes}
     </div>
     <p class="nota" style="margin-top:2rem">Resultados variam de pessoa para pessoa. Imagens publicadas com consentimento.</p>
   </div>
 </section>
 '''
+
+
+def caso_no_artigo(slugs):
+    """Um caso do primeiro procedimento relacionado que tiver fotos, para ilustrar o artigo."""
+    for sl in slugs:
+        if CASOS.get(sl):
+            c = CASOS[sl][0]
+            return (f'      <figure class="caso caso-artigo">\n        {par_fotos(c)}\n'
+                    f'        <figcaption>{e(c[1])}. <a class="link" href="{sl}.html#antes-e-depois">Ver mais casos</a></figcaption>\n      </figure>')
+    return ""
 
 
 def pagina_proc(p):
@@ -409,12 +424,20 @@ def pagina_proc(p):
     ps = "\n".join(f"      <p>{e(t)}</p>" for t in p["cons_ps"])
     inclui = "\n".join(f"        <li>{e(i)}</li>" for i in p["inclui"])
     outros = "\n".join(f'      <a class="link" href="{s}.html">{e(POR_SLUG[s]["nome"])}</a>' for s in p["outros"])
+    if CASOS.get(p["slug"]):
+        c = CASOS[p["slug"]][0]
+        com_caso = " com-caso"
+        vitrine = (f'<figure class="vitrine">\n      {par_fotos(c, prio=True)}\n'
+                   f'      <figcaption>{e(c[1])}. <a class="link" href="#antes-e-depois">Ver mais casos</a></figcaption>\n    </figure>')
+    else:
+        com_caso = ""
+        vitrine = '<figure>\n      ' + img(chave, "(max-width: 860px) 90vw, 34vw", lazy=False, prio=True, pos=pos) + '\n    </figure>'
     return head(p["titulo"], p["desc"], p["slug"], busca, og_desc=p["lede"], jsonld=ld, tipo="article") + f'''<body>
 
 {topo()}
 <main>
 
-<section class="abertura proc-abertura">
+<section class="abertura proc-abertura{com_caso}">
   <div class="wrap">
     <div class="abertura-texto">
       <p class="trilha"><a href="index.html">Início</a> / <a href="index.html#procedimentos">Procedimentos</a></p>
@@ -426,9 +449,7 @@ def pagina_proc(p):
       </div>
       <p class="registro">Dr. Thiago Delgado, cirurgião plástico. CRM-MG 55287, RQE 41583. Juiz de Fora, MG.</p>
     </div>
-    <figure>
-      {img(chave, "(max-width: 860px) 90vw, 34vw", lazy=False, prio=True, pos=pos)}
-    </figure>
+    {vitrine}
   </div>
 </section>
 
@@ -809,6 +830,7 @@ def pagina_artigo(a):
       <p class="resumo-artigo">{e(a["resumo"])}</p>
       {tab}
 {corpo}
+{caso_no_artigo(a["outros"])}
 {rel}
       <div class="valor" style="margin-top:1.5rem">
         <p>A indicação certa para o seu caso sai na consulta, depois da avaliação e do exame.</p>

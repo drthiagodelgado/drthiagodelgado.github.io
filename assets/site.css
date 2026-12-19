@@ -253,11 +253,15 @@ a.caminho:hover h3{text-decoration:underline;text-decoration-color:var(--ouro);t
 /* Antes e depois */
 .casos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,24rem),1fr));gap:clamp(1.75rem,3.5vw,3rem) clamp(1.25rem,3vw,2.5rem);align-items:start}
 .caso{display:grid;gap:.75rem;margin:0}
-.caso .par{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.caso .par div{position:relative}
-.caso img{display:block;width:100%;height:auto;background:var(--areia)}
-.caso .par span{position:absolute;left:0;bottom:0;padding:.28rem .65rem;background:var(--papel);color:var(--marinho);font-size:.78rem;letter-spacing:.02em}
-.caso figcaption{font-size:.95rem;color:var(--marinho)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.par div{position:relative}
+.par img{display:block;width:100%;height:auto;aspect-ratio:var(--prop,1/1);object-fit:cover;background:var(--areia);border-radius:0}
+.par span{position:absolute;left:0;bottom:0;padding:.28rem .65rem;background:var(--papel);color:var(--marinho);font-size:.78rem;letter-spacing:.02em}
+.caso figcaption,.vitrine figcaption{font-size:.95rem;color:var(--marinho)}
+.vitrine{display:grid;gap:.75rem}
+.proc-abertura .vitrine img{aspect-ratio:4/5;object-position:50% 50%;border-radius:0}
+.caso-artigo{max-width:34rem;margin-top:.6rem}
+@media (max-width:860px){.proc-abertura figure.vitrine{max-width:none;justify-self:stretch}.com-caso .wrap{row-gap:1.4rem;justify-items:start}.com-caso .abertura-texto{display:contents}.com-caso .trilha{order:1}.com-caso h1{order:2}.com-caso .vitrine{order:3}.com-caso .lede{order:4}.com-caso .acoes{order:5}.com-caso .registro{order:6}}
 
 /* Aviso de cookies */
 .cookies{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.55rem 1.5rem;padding:.7rem clamp(20px,5vw,56px) calc(.7rem + env(safe-area-inset-bottom,0px));background:var(--papel);border-top:1px solid var(--marinho);box-shadow:0 -10px 30px rgba(36,44,63,.10);font-size:.88rem;line-height:1.4}
