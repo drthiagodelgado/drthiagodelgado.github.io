@@ -15,6 +15,7 @@ BASE = "https://drthiagodelgado.com.br"
 GOOGLE = "https://www.google.com/maps/search/?api=1&query=Dr.+Thiago+Delgado+Cirurgi%C3%A3o+Pl%C3%A1stico&query_place_id=ChIJp6fsM_CbmAARTK-MwB7rGOc"
 NOTA, AVALIACOES_N, NOTA_DATA = "5,0", "61", "dezembro de 2026"
 INSTAGRAM = "https://www.instagram.com/drthiagodelgado/"
+YOUTUBE = "https://www.youtube.com/@drthiagodelgado"
 GOOGLE_CID = "https://www.google.com/maps?cid=16652318139514400588"
 AVALIAR = "https://search.google.com/local/writereview?placeid=ChIJp6fsM_CbmAARTK-MwB7rGOc"
 CLINICA = "http://clinicalindomardelgado.com.br"
@@ -98,6 +99,7 @@ def rodape(barra=True):
       <p>Cirurgião plástico<br>CRM-MG 55287, RQE 41583</p>
       <p><a class="link" href="{CFM}" target="_blank" rel="noopener">Conferir registro no CFM</a></p>
       <p><a class="link" href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @drthiagodelgado</a></p>
+      <p><a class="link" href="{YOUTUBE}" target="_blank" rel="noopener">YouTube @drthiagodelgado</a></p>
     </div>
     <div>
       <strong>Onde eu atendo</strong>
@@ -586,7 +588,7 @@ def home():
     medico = {"@context": "https://schema.org", "@type": "Physician", "@id": BASE + "/#medico", "name": "Dr. Thiago Delgado",
               "description": "Cirurgião plástico em Juiz de Fora, MG. CRM-MG 55287, RQE 41583.",
               "medicalSpecialty": "https://schema.org/PlasticSurgery", "url": BASE + "/", "image": BASE + "/assets/img/compartilhar.jpg",
-              "priceRange": "Consulta R$ 1.200", "telephone": TELEFONE, "hasMap": GOOGLE_CID, "sameAs": [INSTAGRAM, GOOGLE_CID],
+              "priceRange": "Consulta R$ 1.200", "telephone": TELEFONE, "hasMap": GOOGLE_CID, "sameAs": [INSTAGRAM, YOUTUBE, GOOGLE_CID],
               "contactPoint": {"@type": "ContactPoint", "telephone": TELEFONE, "contactType": "agendamento", "availableLanguage": "pt-BR", "contactOption": "WhatsApp"},
               "knowsAbout": ["Prótese de mama", "Mastopexia", "Lipoaspiração", "Lipoabdominoplastia", "Diástase abdominal", "Enxerto de gordura no glúteo"],
               "identifier": [{"@type": "PropertyValue", "propertyID": "CRM-MG", "value": "55287"}, {"@type": "PropertyValue", "propertyID": "RQE", "value": "41583"}],
@@ -914,6 +916,7 @@ def llms_txt():
 - Agendar pelo site: {BASE}/agendar
 - Consulta: R$ 1.200, presencial em Juiz de Fora ou online. O valor das cirurgias é definido na consulta.
 - Instagram: {INSTAGRAM}
+- YouTube: {YOUTUBE}
 - Perfil no Google: {GOOGLE_CID} (nota {NOTA} em {AVALIACOES_N} avaliações, {NOTA_DATA})
 - Avaliações das pacientes: {BASE}/avaliacoes
 
