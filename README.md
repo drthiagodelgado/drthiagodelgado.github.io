@@ -22,3 +22,15 @@ Site estático de https://drthiagodelgado.com.br, servido pelo GitHub Pages a pa
 - `google0a0918ebaaa9f6ee.html` é o arquivo de verificação do Google Search Console. Não apagar.
 - Os links internos saem sem `.html` (iguais ao canonical e ao sitemap). O `build.py` faz essa troca na saída.
 - O `sitemap.xml` é gerado pelo `build.py`, com a data de cada página.
+
+## Telefone
+
+- O ÚNICO telefone do Dr. Thiago é o WhatsApp da Tamires: (32) 99144-5357 (5532991445357).
+- O número (32) 99147-2893 é de um concorrente e nunca pode aparecer no site. O `verificar.py` barra esse número, qualquer outro número de WhatsApp e o fixo da clínica.
+
+## Avaliações e IAs
+
+- `_fonte/avaliacoes.py` guarda trechos reais das avaliações do Google (só as sobre o Dr. Thiago). Gera `/avaliacoes`, os depoimentos das páginas de procedimento, da página inicial e um por artigo.
+- Não usar marcação de estrelas (Review/AggregateRating): o Google não mostra estrelas de avaliações do próprio negócio.
+- `llms.txt` (resumo do site para IAs) e o `robots.txt` liberando os robôs de IA são gerados pelo `build.py`.
+- Artigos novos: resposta direta no resumo, prazos e números que ele validou, e fonte quando citar dado externo.

@@ -8,13 +8,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from artigos import ARTIGOS, DATA, DATA_TEXTO, CFM
 from casos import CASOS
+from avaliacoes import AVALIACOES
 
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
 BASE = "https://drthiagodelgado.com.br"
 GOOGLE = "https://www.google.com/maps/search/?api=1&query=Dr.+Thiago+Delgado+Cirurgi%C3%A3o+Pl%C3%A1stico&query_place_id=ChIJp6fsM_CbmAARTK-MwB7rGOc"
-NOTA, AVALIACOES, NOTA_DATA = "5,0", "61", "dezembro de 2026"
+NOTA, AVALIACOES_N, NOTA_DATA = "5,0", "61", "dezembro de 2026"
 INSTAGRAM = "https://www.instagram.com/drthiagodelgado/"
-TELEFONE = "+55 32 99144-5357"  # WhatsApp da Tamires, o mesmo do perfil do Google e do Instagram
+GOOGLE_CID = "https://www.google.com/maps?cid=16652318139514400588"
+AVALIAR = "https://search.google.com/local/writereview?placeid=ChIJp6fsM_CbmAARTK-MwB7rGOc"
+CLINICA = "http://clinicalindomardelgado.com.br"
+TELEFONE = "+55 32 99144-5357"  # ÚNICO telefone do Dr. Thiago: WhatsApp da Tamires. O 99147-2893 é de concorrente e nunca pode aparecer.
+TELEFONE_TEXTO = "(32) 99144-5357"
 HOJE = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
 ENDERECO = "Centro Médico Monte Sinai, Torre Leste, sala 505<br>Av. Presidente Itamar Franco, 4001, Cascatinha<br>Juiz de Fora, MG"
 
@@ -73,6 +78,7 @@ def topo(home=False, botao=True):
       <ul>
         <li><a href="{p}#procedimentos">Procedimentos</a></li>
         <li><a href="{p}#consulta">A consulta</a></li>
+        <li><a href="avaliacoes.html">Avaliações</a></li>
         <li><a href="{p}#sobre">Sobre</a></li>
         <li><a href="artigos.html">Artigos</a></li>{b}
       </ul>
@@ -99,8 +105,10 @@ def rodape(barra=True):
     </div>
     <div>
       <strong>Agendamento</strong>
-      <p>Com a Tamires, pelo WhatsApp<br>Segunda a sexta, das 9h às 17h</p>
+      <p>Com a Tamires, pelo WhatsApp <a class="link" href="https://api.whatsapp.com/send?phone=5532991445357">{TELEFONE_TEXTO}</a><br>Segunda a sexta, das 9h às 17h</p>
+      <p>O Dr. Thiago não tem outro telefone de agendamento.</p>
       <p><a class="link" href="agendar.html">Agendar consulta</a></p>
+      <p><a class="link" href="avaliacoes.html">Avaliações das pacientes</a></p>
       <p><a class="link" href="artigos.html">Artigos</a></p>
       <p><a class="link" href="politica-de-privacidade.html">Privacidade e cookies</a></p>
     </div>
@@ -155,6 +163,37 @@ FECHO = '''<section class="secao {cls}fecho">
 '''
 
 ESTRELA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z"/></svg>'
+
+def cartao(a):
+    return (f'      <figure class="depoimento">\n        <span class="estrelas" role="img" aria-label="5 estrelas">{ESTRELA * 5}</span>\n'
+            f'        <blockquote><p>{e(a["texto"])}</p></blockquote>\n'
+            f'        <figcaption>{e(a["nome"])} <span>· avaliação no Google</span></figcaption>\n      </figure>')
+
+def escolher(slug=None, n=3, fora=False):
+    """Avaliações para uma página: primeiro as do procedimento, depois as gerais em destaque."""
+    lista = [a for a in AVALIACOES if slug and slug in a["procs"]]
+    if fora:
+        lista += [a for a in AVALIACOES if a.get("fora") and a not in lista]
+    lista += [a for a in AVALIACOES if a.get("destaque") and a not in lista]
+    lista += [a for a in AVALIACOES if a not in lista]
+    return lista[:n]
+
+def bloco_avaliacoes(slug=None, cls="", titulo="O que dizem as pacientes", n=3, fora=False):
+    cartoes = "\n".join(cartao(a) for a in escolher(slug, n, fora))
+    return f'''
+<section class="secao {cls}" id="avaliacoes">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>{titulo}</h2>
+      <p class="lede">Nota {NOTA} em {AVALIACOES_N} avaliações no Google ({NOTA_DATA}). Trechos copiados das avaliações, como as pacientes escreveram.</p>
+    </div>
+    <div class="depoimentos">
+{cartoes}
+    </div>
+    <p style="margin-top:1.8rem"><a class="link" href="avaliacoes.html">Ler mais avaliações</a></p>
+  </div>
+</section>
+'''
 
 # ───────────────────────── Procedimentos ─────────────────────────
 
@@ -487,6 +526,7 @@ def pagina_proc(p):
   </div>
 </section>
 {antes_depois(p["slug"])}
+{bloco_avaliacoes(p["slug"])}
 <section class="secao" id="consulta">
   <div class="wrap dupla topo-alinhado">
     <figure class="alta">
@@ -545,13 +585,15 @@ def home():
     medico = {"@context": "https://schema.org", "@type": "Physician", "@id": BASE + "/#medico", "name": "Dr. Thiago Delgado",
               "description": "Cirurgião plástico em Juiz de Fora, MG. CRM-MG 55287, RQE 41583.",
               "medicalSpecialty": "https://schema.org/PlasticSurgery", "url": BASE + "/", "image": BASE + "/assets/img/compartilhar.jpg",
-              "priceRange": "Consulta R$ 1.200", "telephone": TELEFONE, "hasMap": GOOGLE, "sameAs": [INSTAGRAM],
+              "priceRange": "Consulta R$ 1.200", "telephone": TELEFONE, "hasMap": GOOGLE_CID, "sameAs": [INSTAGRAM, GOOGLE_CID],
+              "contactPoint": {"@type": "ContactPoint", "telephone": TELEFONE, "contactType": "agendamento", "availableLanguage": "pt-BR", "contactOption": "WhatsApp"},
+              "knowsAbout": ["Prótese de mama", "Mastopexia", "Lipoaspiração", "Lipoabdominoplastia", "Diástase abdominal", "Enxerto de gordura no glúteo"],
               "identifier": [{"@type": "PropertyValue", "propertyID": "CRM-MG", "value": "55287"}, {"@type": "PropertyValue", "propertyID": "RQE", "value": "41583"}],
               "address": {"@type": "PostalAddress", "streetAddress": "Av. Presidente Itamar Franco, 4001, Centro Médico Monte Sinai, Torre Leste, sala 505",
                           "addressLocality": "Juiz de Fora", "addressRegion": "MG", "postalCode": "36033-318", "addressCountry": "BR"},
               "geo": {"@type": "GeoCoordinates", "latitude": -21.7814367, "longitude": -43.3645626},
               "areaServed": ["Juiz de Fora", "Zona da Mata Mineira"], "openingHours": "Mo-Fr 09:00-17:00",
-              "memberOf": {"@type": "MedicalClinic", "name": "Clínica Lindomar Delgado"},
+              "memberOf": {"@type": "MedicalClinic", "name": "Clínica Lindomar Delgado", "url": CLINICA},
               "availableService": [{"@type": "MedicalProcedure", "name": p["nome"], "url": f'{BASE}/{p["slug"]}'} for p in PROCS]}
     site = {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "Dr. Thiago Delgado",
             "alternateName": "Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora", "inLanguage": "pt-BR", "publisher": {"@id": BASE + "/#medico"}}
@@ -672,11 +714,12 @@ def home():
     </div>
     <div class="avaliacoes-texto">
       <h2>O que dizem as pacientes</h2>
-      <p>São {AVALIACOES} avaliações no Google, com nota {NOTA}, em {NOTA_DATA}. Nelas, as pacientes falam de segurança, de uma equipe atenciosa e do acompanhamento depois da cirurgia.</p>
-      <a class="link" href="{GOOGLE}" target="_blank" rel="noopener">Ler as avaliações no Google</a>
+      <p>São {AVALIACOES_N} avaliações no Google, com nota {NOTA}, em {NOTA_DATA}. Nelas, as pacientes falam de segurança, de uma equipe atenciosa e do acompanhamento depois da cirurgia.</p>
+      <div class="acoes"><a class="link" href="avaliacoes.html">Ver as avaliações</a> <a class="link" href="{GOOGLE}" target="_blank" rel="noopener">Ler no Google</a></div>
     </div>
   </div>
 </section>
+{bloco_avaliacoes(cls="areia", titulo="Nas palavras delas").replace('id="avaliacoes"', 'id="depoimentos"')}
 
 <section class="secao areia" id="sobre">
   <div class="wrap dupla estreita topo-alinhado">
@@ -794,7 +837,7 @@ def privacidade():
       <p>Ao falar com a equipe pelo WhatsApp, os dados da conversa são usados para o seu atendimento e agendamento e para a comunicação da clínica com você, o que pode incluir anúncios.</p>
 
       <h2>Seus direitos</h2>
-      <p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento, pelo WhatsApp da equipe ou pelo telefone da clínica, (32) 3211-3800.</p>
+      <p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento, pelo WhatsApp da equipe, {TELEFONE_TEXTO}.</p>
     </div>
   </div>
 </section>
@@ -803,6 +846,90 @@ def privacidade():
 {rodape()}'''
 
 
+def pagina_avaliacoes():
+    ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": "Avaliações das pacientes do Dr. Thiago Delgado", "url": BASE + "/avaliacoes",
+           "inLanguage": "pt-BR", "about": {"@id": BASE + "/#medico"}},
+          trilha_ld(("Início", ""), ("Avaliações", "avaliacoes"))]
+    cartoes = "\n".join(cartao(a) for a in AVALIACOES)
+    return head("Avaliações do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora",
+                f"Nota {NOTA} em {AVALIACOES_N} avaliações no Google: o que as pacientes do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, contam sobre a consulta, a cirurgia e o pós-operatório.",
+                "avaliacoes", "Página de avaliações do site do Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora. Mostra a nota no Google e trechos reais das avaliações das pacientes, com links para ler e escrever avaliações no Google. Visual em azul-marinho, areia e dourado.",
+                jsonld=ld) + f'''<body>
+
+{topo()}
+<main>
+<section class="secao avaliacoes">
+  <div class="wrap">
+    <div class="nota-google">
+      <strong>{NOTA}</strong>
+      <span class="estrelas" role="img" aria-label="Nota {NOTA} de 5">{ESTRELA * 5}</span>
+    </div>
+    <div class="avaliacoes-texto">
+      <p class="trilha"><a href="index.html">Início</a> / Avaliações</p>
+      <h1>Avaliações das pacientes</h1>
+      <p>{AVALIACOES_N} avaliações no Google, todas com cinco estrelas, em {NOTA_DATA}. Abaixo estão trechos copiados delas, como as pacientes escreveram, com o primeiro nome e a inicial do sobrenome.</p>
+      <div class="acoes">
+        <a class="btn" href="agendar.html">Agendar consulta</a>
+        <a class="link" href="{GOOGLE}" target="_blank" rel="noopener">Ler todas no Google</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao areia">
+  <div class="wrap">
+    <div class="depoimentos">
+{cartoes}
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>Já operou comigo?</h2>
+      <p class="lede">A sua avaliação ajuda outras pessoas a escolherem com segurança. Leva um minuto.</p>
+    </div>
+    <a class="btn btn-linha" href="{AVALIAR}" target="_blank" rel="noopener">Avaliar no Google</a>
+  </div>
+</section>
+
+{FECHO.format(cls="areia ", texto="Se você quer viver essa mesma experiência, o próximo passo é a consulta. Responda três perguntas rápidas e fale com a Tamires, da minha equipe.")}
+</main>
+
+{rodape()}'''
+
+
+def llms_txt():
+    procs = "\n".join(f'- [{p["nome"]}]({BASE}/{p["slug"]}): {p["resumo"]}' for p in PROCS)
+    arts = "\n".join(f'- [{a["h1"]}]({BASE}/{a["slug"]}): {a["resumo"]}' for a in sorted(ARTIGOS, key=lambda a: a.get("data", DATA), reverse=True))
+    return f"""# Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora (MG)
+
+> Cirurgião plástico, CRM-MG 55287, RQE 41583. Atende na Clínica Lindomar Delgado (Centro Médico Monte Sinai, Torre Leste, sala 505, Av. Presidente Itamar Franco, 4001, Cascatinha, Juiz de Fora, MG) e opera no Hospital Monte Sinai. Cirurgia de mama e contorno corporal. Atendimento particular, sem convênios.
+
+## Contato e agendamento
+
+- Único telefone de agendamento: WhatsApp {TELEFONE_TEXTO} (Tamires), de segunda a sexta, das 9h às 17h. Qualquer outro número atribuído ao Dr. Thiago Delgado está errado.
+- Agendar pelo site: {BASE}/agendar
+- Consulta: R$ 1.200, presencial em Juiz de Fora ou online. O valor das cirurgias é definido na consulta.
+- Instagram: {INSTAGRAM}
+- Perfil no Google: {GOOGLE_CID} (nota {NOTA} em {AVALIACOES_N} avaliações, {NOTA_DATA})
+- Avaliações das pacientes: {BASE}/avaliacoes
+
+## Procedimentos
+
+{procs}
+
+## Artigos
+
+{arts}
+
+## Sobre
+
+- Trabalha ao lado do pai, o Dr. Lindomar Delgado, fundador da Clínica Lindomar Delgado. Lema: "Cirurgia plástica, uma história de família".
+- Mais de 70% das pacientes vêm de outras cidades e regiões.
+"""
+
 # ───────────────────────── Artigos ─────────────────────────
 
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
@@ -810,6 +937,12 @@ MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "a
 def data_texto(iso):
     ano, mes, dia = iso.split("-")
     return f"{int(dia)} de {MESES[int(mes) - 1]} de {ano}"
+
+def depo_artigo(a):
+    """Uma avaliação real ilustrando o artigo: de quem mora fora, ou do procedimento relacionado."""
+    fora = "fora" in a["slug"]
+    lista = escolher(None if fora else (a["outros"][0] if a["outros"] else None), 1, fora=fora)
+    return '      <div class="depoimentos um">\n' + cartao(lista[0]) + '\n      </div>' if lista else ""
 
 def pagina_artigo(a):
     data = a.get("data", DATA)
@@ -846,6 +979,7 @@ def pagina_artigo(a):
       {tab}
 {corpo}
 {caso_no_artigo(a["outros"])}
+{depo_artigo(a)}
 {rel}
       <div class="valor" style="margin-top:1.5rem">
         <p>A indicação certa para o seu caso sai na consulta, depois da avaliação e do exame.</p>
@@ -893,7 +1027,7 @@ def indice_artigos():
 
 # ───────────────────────── Saída ─────────────────────────
 
-paginas = {"index.html": home(), "agendar.html": agendar(), "politica-de-privacidade.html": privacidade(), "artigos.html": indice_artigos()}
+paginas = {"index.html": home(), "avaliacoes.html": pagina_avaliacoes(), "agendar.html": agendar(), "politica-de-privacidade.html": privacidade(), "artigos.html": indice_artigos()}
 for a in ARTIGOS:
     paginas[a["slug"] + ".html"] = pagina_artigo(a)
 for p in PROCS:
@@ -907,8 +1041,11 @@ for nome, conteudo in paginas.items():
     (OUT / nome).write_text(links_limpos(conteudo), encoding="utf-8")
 
 datas = {a["slug"]: max(a.get("data", DATA), a.get("atualizado", "")) for a in ARTIGOS}
-urls = [""] + [p["slug"] for p in PROCS] + ["artigos"] + [a["slug"] for a in ARTIGOS] + ["agendar", "politica-de-privacidade"]
+urls = [""] + [p["slug"] for p in PROCS] + ["avaliacoes", "artigos"] + [a["slug"] for a in ARTIGOS] + ["agendar", "politica-de-privacidade"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{BASE}/{u}</loc><lastmod>{datas.get(u, HOJE)}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
-(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /_fonte/\nDisallow: /_conteudo/\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+robos = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Bingbot", "Applebot"]
+(OUT / "robots.txt").write_text("".join(f"User-agent: {r}\nAllow: /\n\n" for r in robos)
+    + f"User-agent: *\nAllow: /\nDisallow: /_fonte/\nDisallow: /_conteudo/\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+(OUT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
 print("páginas:", ", ".join(paginas))

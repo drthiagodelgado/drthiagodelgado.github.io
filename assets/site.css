@@ -237,6 +237,15 @@ a.caminho:hover h3{text-decoration:underline;text-decoration-color:var(--ouro);t
 .avaliacoes-texto{display:grid;gap:1.1rem;justify-items:start;max-width:var(--medida)}
 @media (max-width:760px){.avaliacoes .wrap{grid-template-columns:1fr}}
 
+.depoimentos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1.25rem;align-items:start}
+.depoimentos.um{grid-template-columns:1fr;margin:2rem 0}
+.depoimento{margin:0;background:var(--papel);border:1px solid var(--fio);border-radius:2px;padding:1.4rem 1.5rem;display:grid;gap:.8rem}
+.areia .depoimento{background:var(--papel)}
+.depoimento .estrelas svg{width:1rem;height:1rem}
+.depoimento blockquote{margin:0;font-size:.98rem;line-height:1.6}
+.depoimento figcaption{font-weight:700;font-size:.92rem}
+.depoimento figcaption span{font-weight:400;color:var(--ardosia)}
+
 /* Família */
 .legenda{font-size:.88rem;color:var(--ardosia);margin-top:.7rem}
 .dupla figure.retrato img{aspect-ratio:3/4}

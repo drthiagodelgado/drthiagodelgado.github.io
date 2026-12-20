@@ -25,6 +25,16 @@ for f in sorted(f for f in glob.glob("*.html") if not f.startswith("google")):
             erros.append(f"{f}: palavra proibida '{p}'")
     if re.search(r"R\$\s*\d", texto.replace("r$ 1.200", "")):
         erros.append(f"{f}: valor em reais diferente do valor da consulta")
+# Telefone: só o WhatsApp da Tamires. O 99147-2893 é de concorrente.
+for f in sorted(glob.glob("*.html") + glob.glob("assets/*.js") + ["llms.txt"]):
+    s = open(f, encoding="utf-8").read()
+    if re.search(r"9\D?9147\D?2893|991472893|2893", s):
+        erros.append(f"{f}: telefone do concorrente (99147-2893)")
+    for n in re.findall(r"phone=(\d+)", s) + re.findall(r'WHATSAPP = "(\d+)"', s):
+        if n != "5532991445357":
+            erros.append(f"{f}: telefone diferente do da Tamires ({n})")
+    if "3211-3800" in s:
+        erros.append(f"{f}: telefone fixo da clínica (o único telefone é o da Tamires)")
 print(f"{len(glob.glob('*.html'))} páginas conferidas, {len(erros)} problema(s)")
 for e in erros:
     print(" -", e)
