@@ -594,7 +594,7 @@ def home():
                           "addressLocality": "Juiz de Fora", "addressRegion": "MG", "postalCode": "36033-318", "addressCountry": "BR"},
               "geo": {"@type": "GeoCoordinates", "latitude": -21.7814367, "longitude": -43.3645626},
               "areaServed": ["Juiz de Fora", "Zona da Mata Mineira"], "openingHours": "Mo-Fr 09:00-17:00",
-              "memberOf": {"@type": "MedicalClinic", "name": "Clínica Lindomar Delgado", "url": CLINICA},
+              "memberOf": {"@type": "MedicalClinic", "name": "Clínica Lindomar Delgado", "url": CLINICA, "sameAs": ["https://www.youtube.com/@ClinicaLindomarDelgado"]},
               "availableService": [{"@type": "MedicalProcedure", "name": p["nome"], "url": f'{BASE}/{p["slug"]}'} for p in PROCS]}
     site = {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "Dr. Thiago Delgado",
             "alternateName": "Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora", "inLanguage": "pt-BR", "publisher": {"@id": BASE + "/#medico"}}
