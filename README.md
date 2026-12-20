@@ -34,3 +34,5 @@ Site estático de https://drthiagodelgado.com.br, servido pelo GitHub Pages a pa
 - Não usar marcação de estrelas (Review/AggregateRating): o Google não mostra estrelas de avaliações do próprio negócio.
 - `llms.txt` (resumo do site para IAs) e o `robots.txt` liberando os robôs de IA são gerados pelo `build.py`.
 - Artigos novos: resposta direta no resumo, prazos e números que ele validou, e fonte quando citar dado externo.
+
+- A meta `msvalidate.01` no `<head>` é a verificação do Bing Webmaster Tools. Não apagar.

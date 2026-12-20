@@ -51,6 +51,7 @@ def head(titulo, desc, caminho, busca, og_desc=None, jsonld=(), tipo="website"):
 <meta name="claude:search" content="{e(busca)}">
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="msvalidate.01" content="571C4697D6C65E87D714395660D47847">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{tipo}">
 <meta property="og:locale" content="pt_BR">
