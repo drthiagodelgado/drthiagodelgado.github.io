@@ -225,4 +225,22 @@ ARTIGOS += [
   ],
   outros=["protese-de-mama", "minilipolaser", "lipoabdominoplastia"],
  ),
+ dict(
+  slug="preciso-emagrecer-antes-da-cirurgia-plastica",
+  data="2026-12-22",
+  h1="Preciso emagrecer antes da cirurgia plástica?",
+  desc="Peso e segurança na cirurgia plástica: o Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, explica como avalia se é preciso ajustar o peso antes de operar.",
+  resumo="Depende da avaliação. O peso é um ponto de partida, mas eu não olho só para um número: avalio o IMC, os exames, a sua saúde e a composição corporal. É esse conjunto que define se você precisa ajustar o peso antes do procedimento.",
+  secoes=[
+   ("O que o peso tem a ver com a segurança", ["Existe relação entre peso e segurança cirúrgica. A partir de certo ponto, o peso pode começar a aumentar os riscos de um procedimento.",
+     "As tabelas de peso e de IMC ajudam muito como referência. Elas são um bom ponto de partida para a conversa."]),
+   ("Eu não olho só para um número", ["Na prática, a tabela sozinha não decide. Eu avalio o IMC, os exames, a sua saúde, a composição corporal e se você está realmente em uma condição segura para operar.",
+     "Na consulta eu faço a avaliação completa, com exame físico e bioimpedância. É o conjunto que vai dizer se existe a necessidade de ajustar o peso antes."]),
+   ("Existe um IMC de referência?", ["Para a lipoabdominoplastia, a minha referência é o IMC abaixo de 28, inclusive para quem fez cirurgia bariátrica.",
+     "Mesmo assim, é uma referência. Quem define se você está pronta é a avaliação do seu caso."]),
+   ("Por que isso importa", ["Não é só sobre peso. É sobre segurança, recuperação e resultado.",
+     "Se for preciso ajustar o peso antes, eu te explico isso na consulta, com calma, junto com o plano cirúrgico."]),
+  ],
+  outros=["lipoabdominoplastia"],
+ ),
 ]

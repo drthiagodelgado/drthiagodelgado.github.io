@@ -4,7 +4,7 @@ Posts escolhidos para virar artigo. Cada bloco traz o link e a legenda do própr
 
 ## Peso e segurança cirúrgica
 link: https://www.instagram.com/reel/DhDXzQnPDIc/
-status: pendente
+status: publicado (preciso-emagrecer-antes-da-cirurgia-plastica)
 pergunta sugerida: Preciso emagrecer antes da cirurgia plástica?
 legenda:
 > Qual a relação entre peso e segurança cirúrgica?
