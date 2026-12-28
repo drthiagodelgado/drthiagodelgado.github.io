@@ -7,7 +7,7 @@ ARTIGOS = [
  dict(
   slug="minilipo-mila-ou-lipoabdominoplastia",
   h1="MiniLipoLaserTD, MILA ou lipoabdominoplastia: qual é o caminho para o seu abdome?",
-  desc="Só gordura, gordura com flacidez, sobra de pele ou diástase: o Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, explica qual procedimento costuma ser indicado em cada caso.",
+  desc="Só gordura, flacidez, sobra de pele ou diástase: o Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, explica o caminho mais comum em cada caso.",
   resumo="Depende do que existe no seu abdome: só gordura, gordura com flacidez, sobra de pele ou diástase. Cada situação tem um caminho mais comum, e a definição sai do exame na consulta.",
   tabela=(["O que existe no abdome", "Caminho mais comum"],
           [["Só gordura localizada", "MiniLipoLaserTD"], ["Gordura com flacidez leve", "MiniLipoLaserTD com Quantum e Morpheus"],
@@ -28,7 +28,7 @@ ARTIGOS = [
  dict(
   slug="voltar-a-treinar-depois-da-cirurgia-plastica",
   h1="Em quanto tempo eu volto a treinar depois da cirurgia plástica?",
-  desc="Prazos mais comuns de volta ao treino e ao trabalho depois de prótese de mama, mastopexia, MiniLipoLaserTD e lipoabdominoplastia, segundo o Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora.",
+  desc="Prazos mais comuns para voltar ao treino depois de prótese de mama, mastopexia, MiniLipoLaserTD e lipoabdominoplastia, segundo o Dr. Thiago Delgado.",
   resumo="Depende do procedimento: de 1 semana a 15 dias na MiniLipoLaserTD, de 10 a 15 dias na prótese de mama e na mastopexia, e geralmente de 30 a 45 dias na lipoabdominoplastia.",
   tabela=(["Procedimento", "Alta do hospital", "Volta ao treino"],
           [["Prótese de Mama Recuperação Rápida TD", "No mesmo dia", "10 a 15 dias"], ["Mastopexia com prótese", "Normalmente no mesmo dia", "10 a 15 dias"],
@@ -61,7 +61,7 @@ ARTIGOS = [
  dict(
   slug="consulta-com-cirurgiao-plastico-em-juiz-de-fora",
   h1="Como é e quanto custa a consulta com o Dr. Thiago Delgado",
-  desc="A consulta com o Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, custa R$ 1.200, pode ser presencial ou online e inclui exame, bioimpedância, simulação 3D para mama, plano cirúrgico e orçamento.",
+  desc="A consulta com o Dr. Thiago Delgado, em Juiz de Fora, custa R$ 1.200, pode ser presencial ou online e inclui exame, bioimpedância e plano cirúrgico.",
   resumo="A consulta custa R$ 1.200, pode ser presencial em Juiz de Fora ou online, e termina com um plano cirúrgico personalizado e um orçamento válido por 3 meses.",
   secoes=[
    ("O que acontece na consulta", ["É uma conversa sem pressa. Eu escuto o que te incomoda, faço o exame físico e a bioimpedância e, no caso de mama, a simulação 3D.",
@@ -94,7 +94,7 @@ ARTIGOS = [
  dict(
   slug="quanto-custa-cirurgia-plastica",
   h1="Quanto custa uma cirurgia plástica? Por que o valor só sai na consulta",
-  desc="O Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, explica o que faz o valor de uma cirurgia plástica variar, como funciona o orçamento e quanto custa a consulta.",
+  desc="O Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, explica o que faz o valor de uma cirurgia plástica variar e como funciona o orçamento.",
   resumo="O valor depende do seu caso: da região, da quantidade de gordura, da qualidade da pele e de usar ou não alguma tecnologia. Por isso eu só fecho o valor depois de examinar você.",
   secoes=[
    ("O que faz o valor variar", ["Duas pessoas que pedem a mesma cirurgia quase nunca precisam da mesma coisa. O valor muda conforme a região tratada, a quantidade de gordura, a qualidade da pele e a associação de tecnologias, como Quantum e Morpheus.",
@@ -111,7 +111,7 @@ ARTIGOS += [
  dict(
   slug="quanto-tempo-dura-a-cirurgia-de-protese-de-mama",
   h1="Quanto tempo dura a cirurgia de prótese de mama?",
-  desc="A cirurgia de Prótese de Mama Recuperação Rápida TD dura de 40 a 50 minutos. O Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, explica como é o dia da cirurgia.",
+  desc="A cirurgia de prótese de mama dura de 40 a 50 minutos. O Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, explica como é o dia da cirurgia.",
   resumo="A Prótese de Mama Recuperação Rápida TD dura aproximadamente de 40 a 50 minutos. A cirurgia é feita de manhã e à tarde você já está em casa.",
   secoes=[
    ("Como é o dia da cirurgia", ["A cirurgia é feita de manhã, no Hospital Monte Sinai, em Juiz de Fora. Na maioria das vezes, com anestesia local e sedação leve, o que reduz riscos e dá mais conforto.",
@@ -123,7 +123,7 @@ ARTIGOS += [
  dict(
   slug="pos-operatorio-da-protese-de-mama",
   h1="Pós-operatório da prótese de mama: quando posso dormir de lado, trabalhar e treinar?",
-  desc="Prazos mais comuns depois da prótese de mama, segundo o Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora: rotina na mesma semana, treino em 10 a 15 dias e dormir de lado depois de 15 a 20 dias.",
+  desc="Depois da prótese de mama: rotina na mesma semana, treino em 10 a 15 dias e dormir de lado depois de 15 a 20 dias, segundo o Dr. Thiago Delgado.",
   resumo="Rotina de trabalho ou faculdade na mesma semana, treino entre 10 e 15 dias e dormir de lado depois de 15 a 20 dias. Esses são os prazos mais comuns da Prótese de Mama Recuperação Rápida TD.",
   tabela=(["O que você quer voltar a fazer", "Prazo mais comum"],
           [["Ir para casa", "Na tarde do dia da cirurgia"], ["Trabalho ou faculdade", "Na mesma semana"], ["Treino", "10 a 15 dias"], ["Dormir de lado", "Depois de 15 a 20 dias"]]),
@@ -136,7 +136,7 @@ ARTIGOS += [
  dict(
   slug="protese-de-mama-e-mamografia",
   h1="Quem tem prótese de mama pode fazer mamografia?",
-  desc="Quem tem prótese de mama pode fazer mamografia e deve manter o controle anual com exame de imagem, explica o Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora.",
+  desc="Quem tem prótese de mama pode fazer mamografia e deve manter o controle anual com exame de imagem, explica o Dr. Thiago Delgado, em Juiz de Fora.",
   resumo="Pode. E quem coloca prótese deve fazer o controle anual com um exame de imagem, como a ressonância ou a ultrassonografia.",
   secoes=[
    ("Por que manter o controle", ["A prótese não impede a mamografia. O que eu recomendo a todas as pacientes é manter o acompanhamento anual com algum exame de imagem, como a ressonância ou a ultrassonografia."]),
@@ -146,7 +146,7 @@ ARTIGOS += [
  dict(
   slug="quantos-anos-dura-a-mastopexia",
   h1="Quantos anos dura uma mastopexia?",
-  desc="O resultado da mastopexia pode durar a vida toda ou ceder com o tempo, dependendo dos cuidados e da variação de peso. O Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, explica.",
+  desc="O resultado da mastopexia pode durar a vida toda ou ceder com o tempo, conforme os cuidados e a variação de peso. Explica o Dr. Thiago Delgado.",
   resumo="Em alguns casos o resultado se mantém por toda a vida. Em outros, dependendo dos cuidados e principalmente da variação de peso, a mama pode voltar a ceder com o tempo.",
   secoes=[
    ("O que a cirurgia faz", ["A mastopexia retira o excesso de pele e alivia o peso da mama sobre a pele. É isso que levanta e remodela a mama."]),
@@ -158,7 +158,7 @@ ARTIGOS += [
  dict(
   slug="cirurgia-plastica-e-perigosa",
   h1="Cirurgia plástica é perigosa? Como eu reduzo os riscos",
-  desc="O Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, explica o que reduz os riscos de uma cirurgia plástica: equipe, preparo da paciente, orientações no pós-operatório e estrutura hospitalar.",
+  desc="O Dr. Thiago Delgado explica o que reduz os riscos de uma cirurgia plástica: equipe, preparo da paciente, orientações no pós-operatório e hospital.",
   resumo="Todo procedimento cirúrgico exige cuidados. O meu trabalho é reduzir os riscos ao máximo, com uma equipe boa, paciente bem preparada, boas orientações no pós-operatório e estrutura de hospital.",
   secoes=[
    ("O que eu digo na consulta", ["Eu sempre digo: todo procedimento é um procedimento. Por isso ele exige cuidados, para que a gente reduza os riscos ao máximo."]),
@@ -171,7 +171,7 @@ ARTIGOS += [
  dict(
   slug="quantos-litros-a-mini-lipo-tira",
   h1="Quantos litros de gordura a mini lipo tira?",
-  desc="A MiniLipoLaserTD retira toda a gordura que pode ser removida da região escolhida. O Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, explica por que o volume varia de 400 ml a 4 litros.",
+  desc="A MiniLipoLaserTD retira toda a gordura que pode ser removida da região. O Dr. Thiago Delgado explica por que o volume varia de 400 ml a 4 litros.",
   resumo="Toda a gordura que pode ser removida da região escolhida. O volume depende de quanta gordura existe ali: já tive paciente com 400 ml e paciente com 4 litros retirados do abdome.",
   secoes=[
    ("Por que o volume varia tanto", ["A MiniLipoLaserTD é feita por áreas. Em cada área eu retiro toda a gordura que pode ser removida. Quem tem pouca gordura sai com pouco volume retirado, e quem tem mais, com mais."]),
@@ -182,7 +182,7 @@ ARTIGOS += [
  dict(
   slug="diastase-qual-tamanho-precisa-operar",
   h1="Diástase: qual tamanho precisa operar?",
-  desc="Diástases de 1 a 10 centímetros podem ser corrigidas: por vídeo (MILA), pela abdominoplastia ou pela cicatriz da cesárea. Explica o Dr. Thiago Delgado, em Juiz de Fora.",
+  desc="Diástases de 1 a 10 centímetros podem ser corrigidas: por vídeo (MILA), pela abdominoplastia ou pela cicatriz da cesárea. Explica o Dr. Thiago Delgado.",
   resumo="Diástases de 1 a 10 centímetros podem ser corrigidas, quando há necessidade. O tamanho depende do que for avaliado no ultrassom. O que muda é a forma: por vídeo, na MILA, pela abdominoplastia clássica ou até pela cicatriz da cesárea.",
   tabela=(["Forma de corrigir", "Como é feita"],
           [["MILA", "Por vídeo, com três furinhos na linha da cicatriz da cesárea"], ["Abdominoplastia clássica", "Pela cicatriz da abdominoplastia, junto com a retirada de pele"], ["Pela cicatriz da cesárea", "Aproveitando a cicatriz que já existe"]]),
@@ -196,7 +196,7 @@ ARTIGOS += [
  dict(
   slug="quanto-dura-o-enxerto-de-gordura-no-gluteo",
   h1="Quanto tempo dura o enxerto de gordura no glúteo?",
-  desc="O enxerto de gordura no glúteo é definitivo depois que a gordura pega, explica o Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora. Há uma fase inicial de absorção, que pode durar até 15 a 20 dias.",
+  desc="O enxerto de gordura no glúteo é definitivo depois que a gordura pega. Há uma fase inicial de absorção de até 15 a 20 dias, explica o Dr. Thiago Delgado.",
   resumo="Ele é definitivo a partir do momento em que a gordura pega. No início existe uma fase de absorção, que pode durar até 15 a 20 dias. Depois a gordura tende a ficar estável.",
   secoes=[
    ("A fase de absorção", ["No início existe uma fase de absorção, em que parte da gordura enxertada é absorvida pelo corpo. Ela pode durar até 15 a 20 dias."]),
@@ -208,7 +208,7 @@ ARTIGOS += [
  dict(
   slug="cirurgia-plastica-para-quem-mora-fora-de-juiz-de-fora",
   h1="Cirurgia plástica em Juiz de Fora para quem mora em outra cidade",
-  desc="Mora em Ubá, Muriaé, Cataguases, Viçosa ou em outra cidade da Zona da Mata? O Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, explica como funcionam a consulta online e a cirurgia.",
+  desc="Mora em Ubá, Muriaé, Cataguases, Viçosa ou em outra cidade da região? O Dr. Thiago Delgado explica como funcionam a consulta online e a cirurgia.",
   resumo="Mais de 70% das minhas pacientes vêm de outras cidades. A primeira consulta pode ser online, e a cirurgia é feita em Juiz de Fora, no Hospital Monte Sinai. Na prótese de mama e na MiniLipoLaserTD, a alta é no mesmo dia.",
   tabela=(["Procedimento", "Alta do hospital"],
           [["Prótese de Mama Recuperação Rápida TD", "No mesmo dia"], ["Mastopexia com prótese", "Normalmente no mesmo dia"],
@@ -229,7 +229,7 @@ ARTIGOS += [
   slug="preciso-emagrecer-antes-da-cirurgia-plastica",
   data="2026-12-22",
   h1="Preciso emagrecer antes da cirurgia plástica?",
-  desc="Peso e segurança na cirurgia plástica: o Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora, explica como avalia se é preciso ajustar o peso antes de operar.",
+  desc="Peso e segurança na cirurgia plástica: o Dr. Thiago Delgado, em Juiz de Fora, explica como avalia se é preciso ajustar o peso antes de operar.",
   resumo="Depende da avaliação. O peso é um ponto de partida, mas eu não olho só para um número: avalio o IMC, os exames, a sua saúde e a composição corporal. É esse conjunto que define se você precisa ajustar o peso antes do procedimento.",
   secoes=[
    ("O que o peso tem a ver com a segurança", ["Existe relação entre peso e segurança cirúrgica. A partir de certo ponto, o peso pode começar a aumentar os riscos de um procedimento.",

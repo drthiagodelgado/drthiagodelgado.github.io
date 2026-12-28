@@ -26,7 +26,14 @@ Site estático de https://drthiagodelgado.com.br, servido pelo GitHub Pages a pa
 ## Telefone
 
 - O ÚNICO telefone do Dr. Thiago é o WhatsApp da Tamires: (32) 99144-5357 (5532991445357).
-- O número (32) 99147-2893 é de um concorrente e nunca pode aparecer no site. O `verificar.py` barra esse número, qualquer outro número de WhatsApp e o fixo da clínica.
+- O número (32) 99147-2893 é o número geral da clínica. Ele não é contato do Dr. Thiago e não aparece neste site. O `verificar.py` barra esse número, qualquer outro número de WhatsApp e o fixo da clínica.
+
+## Página de erro, descrições e fotos
+
+- `404.html` é gerada pelo `build.py` e aparece em qualquer endereço que não existe (links antigos do site anterior, endereço digitado errado). Ela fica fora do sitemap e do Google de propósito, e usa caminhos completos (`/assets/...`) porque pode abrir em endereços com barras no meio.
+- O campo `desc` de cada página e de cada artigo tem no máximo 160 caracteres, porque o Google corta o que passa disso. O `verificar.py` barra descrição maior.
+- Cada página de procedimento escolhe a foto do topo em `foto` e a foto da seção de consulta em `consulta` (chaves da lista `FOTOS` do `build.py`). O retrato pequeno da assinatura dos artigos e da página de agendamento vem de `assets/img/thiago-perfil-96.jpg` e `-192.jpg`.
+- Os artigos ligados a cada procedimento (campo `outros` do artigo) aparecem sozinhos no fim da página daquele procedimento, em "Para ler com calma".
 
 ## Avaliações e IAs
 

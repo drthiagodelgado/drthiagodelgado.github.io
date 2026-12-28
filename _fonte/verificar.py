@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Confere o site gerado: links internos, dados estruturados e palavras proibidas. Sai com erro se achar problema."""
-import glob, json, os, re, sys
+"""Confere o site gerado: links internos, dados estruturados, palavras proibidas, tamanho das descrições e telefone. Sai com erro se achar problema."""
+import glob, html, json, os, re, sys
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 os.chdir(RAIZ)
@@ -11,7 +11,12 @@ for f in sorted(f for f in glob.glob("*.html") if not f.startswith("google")):
     for h in set(re.findall(r'href="([^"#]+)', s)):
         if h.startswith(("http", "mailto", "tel")):
             continue
-        alvo = "index.html" if h == "/" else (h[1:] + ".html" if h.startswith("/") else h)
+        if h == "/":
+            alvo = "index.html"
+        elif h.startswith("/"):
+            alvo = h[1:] if os.path.exists(h[1:]) else h[1:] + ".html"  # arquivo (ex.: /assets/site.css) ou página sem .html
+        else:
+            alvo = h
         if not os.path.exists(alvo):
             erros.append(f"{f}: link quebrado para {h}")
     for bloco in re.findall(r'<script type="application/ld\+json">\n(.*?)\n</script>', s, flags=re.S):
@@ -19,17 +24,22 @@ for f in sorted(f for f in glob.glob("*.html") if not f.startswith("google")):
             json.loads(bloco)
         except Exception as e:
             erros.append(f"{f}: dado estruturado inválido ({e})")
+    d = re.search(r'<meta name="description" content="([^"]*)"', s)
+    if not d:
+        erros.append(f"{f}: sem descrição")
+    elif len(html.unescape(d.group(1))) > 160:
+        erros.append(f"{f}: descrição com {len(html.unescape(d.group(1)))} caracteres (o Google corta acima de 160; encurte o campo desc)")
     texto = re.sub(r"<script.*?</script>|<[^>]+>", " ", s, flags=re.S).lower()
     for p in PROIBIDAS:
         if re.search(r"\b" + re.escape(p) + r"\b", texto):
             erros.append(f"{f}: palavra proibida '{p}'")
     if re.search(r"R\$\s*\d", texto.replace("r$ 1.200", "")):
         erros.append(f"{f}: valor em reais diferente do valor da consulta")
-# Telefone: só o WhatsApp da Tamires. O 99147-2893 é de concorrente.
+# Telefone: só o WhatsApp da Tamires. O 99147-2893 é o número geral da clínica: não é contato do Dr. Thiago e não entra neste site.
 for f in sorted(glob.glob("*.html") + glob.glob("assets/*.js") + ["llms.txt"]):
     s = open(f, encoding="utf-8").read()
     if re.search(r"9\D?9147\D?2893|991472893|2893", s):
-        erros.append(f"{f}: telefone do concorrente (99147-2893)")
+        erros.append(f"{f}: número geral da clínica (99147-2893); o contato do Dr. Thiago é só o WhatsApp da Tamires")
     for n in re.findall(r"phone=(\d+)", s) + re.findall(r'WHATSAPP = "(\d+)"', s):
         if n != "5532991445357":
             erros.append(f"{f}: telefone diferente do da Tamires ({n})")
