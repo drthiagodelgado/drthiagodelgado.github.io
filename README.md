@@ -43,3 +43,9 @@ Site estático de https://drthiagodelgado.com.br, servido pelo GitHub Pages a pa
 - Artigos novos: resposta direta no resumo, prazos e números que ele validou, e fonte quando citar dado externo.
 
 - A meta `msvalidate.01` no `<head>` é a verificação do Bing Webmaster Tools. Não apagar.
+
+## Origem da visita
+
+- O `assets/site.js` descobre por onde a pessoa chegou (Instagram, Google, YouTube, assistente de IA...) pelo navegador e pelo endereço de onde ela veio, sem cookies, e acrescenta a linha "Cheguei por: ..." na mensagem do WhatsApp. Quando não dá para saber, a linha não aparece.
+- Para marcar um link específico, acrescente `?o=código` ao endereço: `bio`, `story`, `dm`, `ig`, `ad`, `yt`, `google`, `tiktok`, `doc`. Exemplo: `https://drthiagodelgado.com.br/agendar?o=story`.
+- No Pipedrive, a Tamires etiqueta como SITE todo lead cuja mensagem começa com "Vim pelo site" e acrescenta a etiqueta do canal que vier na linha "Cheguei por".

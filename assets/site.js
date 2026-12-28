@@ -1,11 +1,75 @@
 /* Dr. Thiago Delgado — site.js
    1) Medição: pixel da Meta, carregado só depois que a pessoa aceita os cookies.
-   2) Agendamento: as perguntas da página agendar.html e o link do WhatsApp.
+   2) Origem: por onde a pessoa chegou ao site (Instagram, Google...), para entrar na mensagem do WhatsApp.
+   3) Agendamento: as perguntas da página agendar.html e o link do WhatsApp.
    Para trocar o pixel, o número da Tamires ou o texto da mensagem, edite as constantes abaixo. */
 
 const PIXEL_ID = "869462821011120"; // conjunto de dados "Pixel de Thiago Delgado". Vazio = medição desligada.
 const WHATSAPP = "5532991445357";
 const SAUDACAO = "Olá, Tamires! Vim pelo site do Dr. Thiago, vi o valor da consulta e quero agendar.";
+const SAUDACAO_CURTA = "Olá, Tamires! Vim pelo site do Dr. Thiago e quero agendar uma consulta.";
+
+/* ───────── Origem da visita ─────────
+   Sem cookies e sem identificar ninguém: só o canal, guardado no navegador durante a visita.
+   A pessoa vê essa linha na mensagem antes de enviar. A Tamires usa para etiquetar o lead no Pipedrive.
+   Para marcar um link específico, acrescente ?o=código ao endereço (ex.: /agendar?o=story). */
+
+const CHAVE_ORIGEM = "td-origem";
+const CODIGOS_ORIGEM = {
+  bio: "Instagram (link da bio)",
+  story: "Instagram (story)",
+  dm: "Instagram (Direct)",
+  ig: "Instagram",
+  ad: "Anúncio",
+  yt: "YouTube",
+  google: "Perfil do Google",
+  tiktok: "TikTok",
+  doc: "Doctoralia",
+};
+let origemMemoria = null;
+
+function detectarOrigem() {
+  let codigo = null;
+  try { codigo = new URLSearchParams(location.search).get("o"); } catch (e) {}
+  if (codigo && CODIGOS_ORIGEM[codigo]) return { nome: CODIGOS_ORIGEM[codigo], forte: true };
+  const ua = navigator.userAgent || "";
+  let host = "";
+  try { host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ""; } catch (e) {}
+  if (host === location.hostname) return null; // navegação dentro do próprio site
+  const vem = (dominio) => host === dominio || host.endsWith("." + dominio);
+  if (/Instagram/i.test(ua) || vem("instagram.com")) return { nome: "Instagram" };
+  if (/FBAN|FBAV/i.test(ua) || vem("facebook.com")) return { nome: "Facebook" };
+  if (/TikTok|musical_ly/i.test(ua) || vem("tiktok.com")) return { nome: "TikTok" };
+  if (vem("youtube.com") || vem("youtu.be")) return { nome: "YouTube" };
+  if (vem("chatgpt.com") || vem("openai.com") || vem("claude.ai") || vem("perplexity.ai") || host === "gemini.google.com" || vem("copilot.microsoft.com")) return { nome: "Assistente de IA" };
+  if (/(^|\.)google\.[a-z.]+$/.test(host)) return { nome: "Google" };
+  if (vem("bing.com") || vem("duckduckgo.com") || vem("yahoo.com")) return { nome: "Busca (outros)" };
+  if (vem("doctoralia.com.br")) return { nome: "Doctoralia" };
+  if (host) return { nome: "Outro site" };
+  return null; // endereço digitado ou link sem referência: não dá para saber
+}
+
+function origemDaVisita() {
+  let salva = null;
+  try { salva = sessionStorage.getItem(CHAVE_ORIGEM); } catch (e) { salva = origemMemoria; }
+  const agora = detectarOrigem();
+  // Vale a primeira origem da visita; um link marcado com ?o= sempre prevalece.
+  if (agora && (agora.forte || !salva)) {
+    salva = agora.nome;
+    origemMemoria = salva;
+    try { sessionStorage.setItem(CHAVE_ORIGEM, salva); } catch (e) {}
+  }
+  return salva || origemMemoria;
+}
+
+function linhaOrigem() {
+  const o = origemDaVisita();
+  return o ? "\nCheguei por: " + o : "";
+}
+
+function linkWhatsApp(texto) {
+  return "https://api.whatsapp.com/send?phone=" + WHATSAPP + "&text=" + encodeURIComponent(texto + linhaOrigem());
+}
 
 /* ───────── Medição ───────── */
 
@@ -46,7 +110,11 @@ function iniciarCookies() {
     if (v === "sim") carregarPixel();
   });
   document.addEventListener("click", (ev) => {
-    if (ev.target.closest('a[href*="api.whatsapp.com"], a[href*="wa.me"]')) medir("Contact");
+    const a = ev.target.closest('a[href*="api.whatsapp.com"], a[href*="wa.me"]');
+    if (!a) return;
+    // Links de WhatsApp sem mensagem (rodapé) ganham a saudação e a origem na hora do clique.
+    if (!a.hasAttribute("data-zap") && !/[?&]text=/.test(a.getAttribute("href"))) a.href = linkWhatsApp(SAUDACAO_CURTA);
+    medir("Contact");
   });
 }
 
@@ -206,8 +274,7 @@ function iniciarAgendamento(salvo) {
     elResultado.querySelector("[data-antecedencia]").hidden = r.quando !== "1a";
 
     const msg = SAUDACAO + "\n\nO que me incomoda: " + queixa + "\nQuando penso em realizar: " + quando;
-    elResultado.querySelector("[data-zap]").href =
-      "https://api.whatsapp.com/send?phone=" + WHATSAPP + "&text=" + encodeURIComponent(msg);
+    elResultado.querySelector("[data-zap]").href = linkWhatsApp(msg);
     elResultado.querySelector(".indicacao").focus({ preventScroll: true });
     medir("PreAvaliacaoConcluida", true);
   }
@@ -221,6 +288,7 @@ function iniciarAgendamento(salvo) {
   desenhar();
 }
 
+origemDaVisita(); // registra o canal já na primeira página da visita
 iniciarCookies();
 if (window.claude?.hot?.ready) window.claude.hot.ready((d) => iniciarAgendamento(d));
 else iniciarAgendamento(window.claude?.hot?.data ?? {});
