@@ -26,7 +26,7 @@ Site estático de https://drthiagodelgado.com.br, servido pelo GitHub Pages a pa
 ## Telefone
 
 - O ÚNICO telefone do Dr. Thiago é o WhatsApp da Tamires: (32) 99144-5357 (5532991445357).
-- O número (32) 99147-2893 é o número geral da clínica. Ele não é contato do Dr. Thiago e não aparece neste site. O `verificar.py` barra esse número, qualquer outro número de WhatsApp e o fixo da clínica.
+- O número (32) 99147-2893 é o agendamento do Dr. Augusto, que atende na mesma clínica (informado pelo Dr. Thiago em 29/12/2026). Ele não é contato do Dr. Thiago e não aparece neste site. O `verificar.py` barra esse número, qualquer outro número de WhatsApp e o fixo da clínica.
 
 ## Página de erro, descrições e fotos
 

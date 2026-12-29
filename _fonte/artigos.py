@@ -76,8 +76,8 @@ ARTIGOS = [
  ),
  dict(
   slug="como-saber-se-o-cirurgiao-plastico-e-especialista",
-  h1="Como saber se um cirurgião plástico é mesmo especialista",
-  desc="Como conferir o CRM e o RQE de um cirurgião plástico na Busca por Médicos do Conselho Federal de Medicina, e o que mais observar antes de escolher.",
+  h1="Como escolher um cirurgião plástico em Juiz de Fora: confira o CRM e o RQE",
+  desc="Vai escolher um cirurgião plástico em Juiz de Fora? Veja como conferir o CRM e o RQE no Conselho Federal de Medicina e o que mais observar antes.",
   resumo="Confira dois registros no site do Conselho Federal de Medicina: o CRM, que mostra que a pessoa é médica, e o RQE, que mostra que a especialidade está registrada. A consulta é gratuita.",
   secoes=[
    ("Como conferir o CRM e o RQE", ["O Conselho Federal de Medicina oferece a ferramenta Busca por Médicos, gratuita e aberta a qualquer pessoa. Você pesquisa pelo nome ou pelo número do CRM e informa o estado.",
@@ -220,7 +220,7 @@ ARTIGOS += [
    ("Quanto tempo eu fico no hospital", ["Na Prótese de Mama Recuperação Rápida TD, a cirurgia é de manhã e a alta é no mesmo dia. Na MiniLipoLaserTD, a alta também é no mesmo dia.",
      "Na mastopexia, normalmente você vai embora no mesmo dia. Na lipoabdominoplastia, a alta costuma ser no mesmo dia ou na manhã seguinte."]),
    ("Quanto tempo preciso ficar em Juiz de Fora depois", ["Depende do procedimento e do seu caso. Isso eu defino com você na consulta, junto com os retornos."]),
-   ("Para quem mora na Zona da Mata e região", ["Mais de 70% das minhas pacientes vêm de fora de Juiz de Fora, de outras cidades e regiões. Juiz de Fora é a maior cidade da Zona da Mata mineira. Se você mora em Ubá, Muriaé, Cataguases, Leopoldina, Viçosa, Santos Dumont, São João Nepomuceno, Além Paraíba ou em outra cidade, o caminho é o mesmo: começar pela consulta, que pode ser online."]),
+   ("Para quem mora na Zona da Mata e região", ["Mais de 70% das minhas pacientes vêm de fora de Juiz de Fora, de outras cidades e regiões. Juiz de Fora é a maior cidade da Zona da Mata mineira. Se você mora em Ubá, Muriaé, Cataguases, Leopoldina, Carangola, Viçosa, Santos Dumont, São João Nepomuceno, Além Paraíba, Três Rios, Barbacena, São João del-Rei ou em outra cidade, o caminho é o mesmo: começar pela consulta, que pode ser online."]),
    ("Como agendar", ["O agendamento é com a Tamires, da minha equipe, pelo WhatsApp, de segunda a sexta, das 9h às 17h. A agenda costuma estar cheia para os próximos 3 a 4 meses, então vale marcar com antecedência."]),
   ],
   outros=["protese-de-mama", "minilipolaser", "lipoabdominoplastia"],

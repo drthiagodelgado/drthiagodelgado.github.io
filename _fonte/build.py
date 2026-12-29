@@ -19,8 +19,10 @@ YOUTUBE = "https://www.youtube.com/@drthiagodelgado"
 GOOGLE_CID = "https://www.google.com/maps?cid=16652318139514400588"
 AVALIAR = "https://search.google.com/local/writereview?placeid=ChIJp6fsM_CbmAARTK-MwB7rGOc"
 CLINICA = "http://clinicalindomardelgado.com.br"
-TELEFONE = "+55 32 99144-5357"  # ÚNICO telefone do Dr. Thiago: WhatsApp da Tamires. O 99147-2893 é o número geral da clínica, não é contato dele e não aparece neste site.
+TELEFONE = "+55 32 99144-5357"  # ÚNICO telefone do Dr. Thiago: WhatsApp da Tamires. O 99147-2893 é o agendamento do Dr. Augusto, não é contato dele e não aparece neste site.
 TELEFONE_TEXTO = "(32) 99144-5357"
+# Cidades de onde vêm pacientes (as mesmas do artigo para quem mora fora de Juiz de Fora). Entram em areaServed.
+CIDADES_MG = ["Juiz de Fora", "Ubá", "Muriaé", "Cataguases", "Leopoldina", "Carangola", "Viçosa", "Santos Dumont", "São João Nepomuceno", "Além Paraíba", "Barbacena", "São João del-Rei"]
 HOJE = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
 ENDERECO = "Centro Médico Monte Sinai, Torre Leste, sala 505<br>Av. Presidente Itamar Franco, 4001, Cascatinha<br>Juiz de Fora, MG"
 
@@ -629,7 +631,7 @@ def home():
               "address": {"@type": "PostalAddress", "streetAddress": "Av. Presidente Itamar Franco, 4001, Centro Médico Monte Sinai, Torre Leste, sala 505",
                           "addressLocality": "Juiz de Fora", "addressRegion": "MG", "postalCode": "36033-318", "addressCountry": "BR"},
               "geo": {"@type": "GeoCoordinates", "latitude": -21.7814367, "longitude": -43.3645626},
-              "areaServed": ["Juiz de Fora", "Zona da Mata Mineira"], "openingHours": "Mo-Fr 09:00-17:00",
+              "areaServed": [{"@type": "City", "name": c, "containedInPlace": {"@type": "State", "name": "Minas Gerais"}} for c in CIDADES_MG] + [{"@type": "City", "name": "Três Rios", "containedInPlace": {"@type": "State", "name": "Rio de Janeiro"}}, {"@type": "AdministrativeArea", "name": "Zona da Mata Mineira"}], "openingHours": "Mo-Fr 09:00-17:00",
               "memberOf": {"@type": "MedicalClinic", "name": "Clínica Lindomar Delgado", "url": CLINICA, "sameAs": ["https://www.youtube.com/@ClinicaLindomarDelgado"]},
               "availableService": [{"@type": "MedicalProcedure", "name": p["nome"], "url": f'{BASE}/{p["slug"]}'} for p in PROCS]}
     site = {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "Dr. Thiago Delgado",
