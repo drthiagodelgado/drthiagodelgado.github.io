@@ -16,6 +16,7 @@ Site estático de https://drthiagodelgado.com.br, servido pelo GitHub Pages a pa
 3. Não mostrar valor de cirurgia. O valor da consulta (R$ 1.200) pode aparecer.
 4. Palavras proibidas: "perfeita", "garantido", "o melhor", "único".
 5. Um artigo por pergunta, com a resposta direta no resumo.
+6. Não citar o tamanho da fila de espera em meses ("agenda cheia para os próximos 3 a 4 meses"). O texto é "a agenda costuma ficar bem cheia". O `verificar.py` barra a frase antiga.
 
 ## Google
 

@@ -33,6 +33,8 @@ for f in sorted(f for f in glob.glob("*.html") if not f.startswith("google")):
     for p in PROIBIDAS:
         if re.search(r"\b" + re.escape(p) + r"\b", texto):
             erros.append(f"{f}: palavra proibida '{p}'")
+    if re.search(r"(agenda|fila)[^.]{0,60}\d+\s*(a\s*\d+\s*)?meses", texto):
+        erros.append(f"{f}: tamanho da fila de espera em meses (não citar; use 'a agenda costuma ficar bem cheia')")
     if re.search(r"R\$\s*\d", texto.replace("r$ 1.200", "")):
         erros.append(f"{f}: valor em reais diferente do valor da consulta")
 # Telefone: só o WhatsApp da Tamires. O 99147-2893 é o agendamento do Dr. Augusto: não é contato do Dr. Thiago e não entra neste site.

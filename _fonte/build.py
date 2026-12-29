@@ -612,7 +612,7 @@ FAQ_HOME = [
  ("Quanto custa a consulta e como é o pagamento?", "A consulta custa R$ 1.200, presencial em Juiz de Fora ou online. Pode ser dividida em duas vezes: metade no agendamento, para reservar a data, e metade até uma semana antes. Cartão ou Pix."),
  ("A consulta pode ser online?", "Pode. A primeira consulta pode ser presencial, em Juiz de Fora, ou online."),
  ("Moro em outra cidade. Como funciona?", "Mais de 70% das minhas pacientes vêm de fora de Juiz de Fora, de outras cidades e regiões. A primeira consulta pode ser presencial, em Juiz de Fora, ou online. A cirurgia é feita em Juiz de Fora, no Hospital Monte Sinai. Na prótese de mama e na MiniLipoLaserTD, a alta é no mesmo dia."),
- ("Quanto tempo de espera para consulta?", "A agenda costuma estar cheia para os próximos 3 a 4 meses. Quanto antes você marcar, antes consegue a sua data."),
+ ("Quanto tempo de espera para consulta?", "A agenda costuma ficar bem cheia. Quanto antes você marcar, antes consegue a sua data. A Tamires informa as datas disponíveis pelo WhatsApp."),
  ("Em quanto tempo eu volto a treinar?", "Depende do procedimento. Prótese de mama e mastopexia: de 10 a 15 dias. MiniLipoLaserTD: de 1 semana a 15 dias. Lipoabdominoplastia: geralmente de 30 a 45 dias."),
  ("Cirurgia plástica é perigosa?", RISCO),
  ("Existe um peso ideal para operar?", IMC),
@@ -725,7 +725,7 @@ def home():
         <li>Orçamento válido por 3 meses</li>
       </ul>
       {VALOR}
-      <p class="nota">A agenda costuma estar cheia para os próximos 3 a 4 meses.</p>
+      <p class="nota">A agenda costuma ficar bem cheia. Vale garantir a sua data o quanto antes.</p>
       <a class="btn" href="agendar.html">Agendar consulta</a>
     </div>
   </div>
@@ -846,7 +846,7 @@ def agendar():
         <p>É o valor da consulta, presencial em Juiz de Fora ou online. Inclui avaliação completa, bioimpedância, simulação 3D no caso de mama, plano cirúrgico e orçamento válido por 3 meses.</p>
         <p>Pode ser dividida em duas vezes: metade no agendamento e metade até uma semana antes. Cartão ou Pix. Atendimento particular, sem convênios.</p>
       </div>
-      <p data-antecedencia hidden>A agenda costuma estar cheia para os próximos 3 a 4 meses, então vale conversar com antecedência.</p>
+      <p data-antecedencia hidden>A agenda costuma ficar bem cheia, então vale conversar com antecedência.</p>
       <a class="btn btn-zap" data-zap href="#" target="_blank" rel="noopener">Falar com a Tamires no WhatsApp</a>
       <p class="nota">A Tamires responde de segunda a sexta, das 9h às 17h. Fora desse horário, ela te responde no próximo dia útil.</p>
       <button class="voltar" type="button" data-refazer>Refazer as perguntas</button>
