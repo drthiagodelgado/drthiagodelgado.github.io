@@ -243,4 +243,23 @@ ARTIGOS += [
   ],
   outros=["lipoabdominoplastia"],
  ),
+ dict(
+  slug="gordura-no-braco-sai-so-com-treino",
+  data="2026-12-29",
+  h1="Gordura no braço sai só com treino?",
+  desc="Nem sempre. O Dr. Thiago Delgado, em Juiz de Fora, explica quando a gordura do braço não depende só de treino e como avalia gordura e flacidez.",
+  resumo="Nem sempre. O contorno dos braços não depende apenas de treino e alimentação, e muitas vezes não é só gordura: a flacidez e a qualidade da pele também contam. A MiniLipoLaserTD trata a gordura localizada, e o Quantum e o Morpheus podem ser associados para estimular a retração da pele.",
+  secoes=[
+   ("Por que o braço não responde só ao treino", ["O acúmulo de gordura nos braços aparece com muita frequência no meu consultório. Inclusive em mulheres que treinam e têm bons hábitos.",
+     "Ou seja: nem sempre o contorno dos braços depende apenas de treino e alimentação."]),
+   ("Nem sempre é só gordura", ["Aqui existe um detalhe importante. Muitas vezes não estamos falando apenas de gordura.",
+     "A qualidade da pele e o grau de flacidez também precisam ser avaliados. São coisas diferentes, e cada uma pede um cuidado."]),
+   ("Como eu trato a gordura e a flacidez do braço", ["A MiniLipoLaserTD pode ser usada para tratar a gordura localizada e melhorar o contorno dos braços. Ela é feita por dois furinhos de 5 mm, com anestesia local e sedação, e a alta é no mesmo dia.",
+     "Quando também existe flacidez, o Quantum e o Morpheus podem ser associados. Eles estimulam a retração da pele e ajudam na qualidade do tecido. Não retiram gordura.",
+     "Essas tecnologias são para a flacidez sem excesso de pele."]),
+   ("Cada braço é um caso", ["Eu não gosto de tratar essa região como se todos os casos fossem iguais.",
+     "A quantidade de gordura, a flacidez, a qualidade da pele e o que você espera precisam ser avaliados antes. É na consulta que eu examino e defino com você o caminho que se aplica ao seu caso."]),
+  ],
+  outros=["minilipolaser", "quantum-e-morpheus"],
+ ),
 ]

@@ -16,7 +16,7 @@ legenda:
 
 ## Gordura e flacidez nos braços
 link: https://www.instagram.com/reel/DhBhNE8tFY3/
-status: pendente
+status: publicado (gordura-no-braco-sai-so-com-treino)
 pergunta sugerida: Gordura no braço sai só com treino? Quando a mini lipo de braço é indicada?
 legenda:
 > Nem sempre o contorno dos braços depende apenas de treino e alimentação!
