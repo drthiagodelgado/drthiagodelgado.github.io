@@ -16,6 +16,8 @@ GOOGLE = "https://www.google.com/maps/search/?api=1&query=Dr.+Thiago+Delgado+Cir
 NOTA, AVALIACOES_N, NOTA_DATA = "5,0", "61", "dezembro de 2026"
 INSTAGRAM = "https://www.instagram.com/drthiagodelgado/"
 YOUTUBE = "https://www.youtube.com/@drthiagodelgado"
+FACEBOOK = "https://www.facebook.com/drthiagodelgado/"
+TIKTOK = "https://www.tiktok.com/@drthiagodelgado"
 GOOGLE_CID = "https://www.google.com/maps?cid=16652318139514400588"
 AVALIAR = "https://search.google.com/local/writereview?placeid=ChIJp6fsM_CbmAARTK-MwB7rGOc"
 CLINICA = "http://clinicalindomardelgado.com.br"
@@ -624,7 +626,7 @@ def home():
     medico = {"@context": "https://schema.org", "@type": "Physician", "@id": BASE + "/#medico", "name": "Dr. Thiago Delgado",
               "description": "Cirurgião plástico em Juiz de Fora, MG. CRM-MG 55287, RQE 41583.",
               "medicalSpecialty": "https://schema.org/PlasticSurgery", "url": BASE + "/", "image": BASE + "/assets/img/compartilhar.jpg",
-              "priceRange": "Consulta R$ 1.200", "telephone": TELEFONE, "hasMap": GOOGLE_CID, "sameAs": [INSTAGRAM, YOUTUBE, GOOGLE_CID],
+              "priceRange": "Consulta R$ 1.200", "telephone": TELEFONE, "hasMap": GOOGLE_CID, "sameAs": [INSTAGRAM, YOUTUBE, TIKTOK, FACEBOOK, GOOGLE_CID],
               "contactPoint": {"@type": "ContactPoint", "telephone": TELEFONE, "contactType": "agendamento", "availableLanguage": "pt-BR", "contactOption": "WhatsApp"},
               "knowsAbout": ["Prótese de mama", "Mastopexia", "Lipoaspiração", "Lipoabdominoplastia", "Diástase abdominal", "Enxerto de gordura no glúteo"],
               "identifier": [{"@type": "PropertyValue", "propertyID": "CRM-MG", "value": "55287"}, {"@type": "PropertyValue", "propertyID": "RQE", "value": "41583"}],
