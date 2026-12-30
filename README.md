@@ -6,7 +6,7 @@ Site estático de https://drthiagodelgado.com.br, servido pelo GitHub Pages a pa
 
 - `_fonte/build.py` gera todas as páginas HTML na raiz do repositório.
 - `_fonte/artigos.py` guarda os artigos. Cada artigo responde uma pergunta.
-- `assets/site.css` é o visual; `assets/site.js` cuida das perguntas de agendamento e do pixel da Meta.
+- `assets/site.css` é o visual; `assets/site.js` cuida das perguntas de agendamento, do pixel da Meta e do contador de visitas do Metricool (constante `METRICOOL_HASH`; sem cookies, não carrega para quem recusou a medição).
 - Para regenerar: `python3 _fonte/build.py`
 
 ## Regras de conteúdo

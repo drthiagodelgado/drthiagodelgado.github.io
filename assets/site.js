@@ -1,10 +1,11 @@
 /* Dr. Thiago Delgado — site.js
-   1) Medição: pixel da Meta, carregado só depois que a pessoa aceita os cookies.
+   1) Medição: pixel da Meta, carregado só depois que a pessoa aceita os cookies, e contador de visitas do Metricool (sem cookies).
    2) Origem: por onde a pessoa chegou ao site (Instagram, Google...), para entrar na mensagem do WhatsApp.
    3) Agendamento: as perguntas da página agendar.html e o link do WhatsApp.
    Para trocar o pixel, o número da Tamires ou o texto da mensagem, edite as constantes abaixo. */
 
 const PIXEL_ID = "869462821011120"; // conjunto de dados "Pixel de Thiago Delgado". Vazio = medição desligada.
+const METRICOOL_HASH = "ea0d5307b5fceaa6995424c56283c62e"; // site conectado no Metricool. Vazio = contador desligado.
 const WHATSAPP = "5532991445357";
 const SAUDACAO = "Olá, Tamires! Vim pelo site do Dr. Thiago, vi o valor da consulta e quero agendar.";
 const SAUDACAO_CURTA = "Olá, Tamires! Vim pelo site do Dr. Thiago e quero agendar uma consulta.";
@@ -88,6 +89,17 @@ function carregarPixel() {
   fbq("track", "PageView");
 }
 
+// Metricool: conta a visita sem cookies (endereço da página, de onde a pessoa veio e tamanho da tela).
+// Não carrega para quem recusou a medição.
+function carregarMetricool() {
+  if (!METRICOOL_HASH || typeof beTracker !== "undefined") return;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://tracker.metricool.com/resources/be.js";
+  s.onload = () => { if (typeof beTracker !== "undefined") beTracker.t({ hash: METRICOOL_HASH }); };
+  document.head.appendChild(s);
+}
+
 // Eventos enviados: PageView (toda página), PreAvaliacaoConcluida (viu o valor da consulta) e Contact (clicou no WhatsApp).
 // Nenhum evento leva respostas da pessoa nem o nome do procedimento.
 function medir(nome, personalizado) {
@@ -99,6 +111,7 @@ function iniciarCookies() {
   const aviso = document.getElementById("cookies");
   const escolha = lerEscolha();
   if (escolha === "sim") carregarPixel();
+  if (escolha !== "nao") carregarMetricool();
   if (aviso && PIXEL_ID && !escolha) aviso.hidden = false;
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-cookies]");
@@ -107,7 +120,7 @@ function iniciarCookies() {
     if (v === "rever") { if (aviso) aviso.hidden = false; return; }
     gravarEscolha(v);
     if (aviso) aviso.hidden = true;
-    if (v === "sim") carregarPixel();
+    if (v === "sim") { carregarPixel(); carregarMetricool(); }
   });
   document.addEventListener("click", (ev) => {
     const a = ev.target.closest('a[href*="api.whatsapp.com"], a[href*="wa.me"]');
