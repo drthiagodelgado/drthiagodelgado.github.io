@@ -229,7 +229,7 @@ def bloco_avaliacoes(slug=None, cls="", titulo="O que dizem as pacientes", n=3, 
 
 CUSTO = "O valor depende de cada caso e é fechado na consulta, com orçamento válido por 3 meses. O pagamento pode ser à vista no Pix ou parcelado no cartão, conforme a avaliação."
 CICATRIZ = "Na consulta eu te mostro onde ela fica e como cuidamos dela. Tomo o maior cuidado para que a cicatriz seja a melhor possível."
-DOR = "Com a sedação você não sente nada durante o procedimento. Depois, é um desconforto controlado com a medicação que eu prescrevo."
+DOR = "Com a anestesia você não sente nada durante o procedimento. Depois, é um desconforto controlado com a medicação que eu prescrevo."
 RISCO = "Todo procedimento cirúrgico exige cuidados, e o meu trabalho é reduzir os riscos ao máximo: uma equipe boa, paciente bem preparada, boas orientações no pós-operatório e uma excelente estrutura, em um hospital de altíssimo nível. Na consulta eu explico os cuidados do seu caso."
 IMC = "A referência que eu uso é um IMC abaixo de 28. Isso vale também para quem fez cirurgia bariátrica."
 
@@ -237,9 +237,9 @@ PROCS = [
  dict(
   slug="protese-de-mama", nome="Prótese de Mama Recuperação Rápida TD",
   queixa="Mama pequena ou que perdeu volume",
-  resumo="Cirurgia de manhã, em casa à tarde. O tamanho você escolhe comigo, vendo a simulação 3D.",
+  resumo="Cirurgia de manhã e, normalmente, em casa à tarde. O tamanho você escolhe comigo, vendo a simulação 3D.",
   titulo="Prótese de mama em Juiz de Fora com recuperação rápida",
-  desc="Prótese de mama em Juiz de Fora com o Dr. Thiago Delgado: cirurgia de manhã, em casa à tarde, tamanho escolhido na simulação 3D e treino em 10 a 15 dias.",
+  desc="Prótese de mama em Juiz de Fora com o Dr. Thiago Delgado: alta normalmente no mesmo dia, tamanho escolhido na simulação 3D e treino em 10 a 15 dias.",
   alt="Mamoplastia de aumento com prótese de silicone", local="Mama",
   lede="Um volume proporcional ao seu corpo, escolhido com você na simulação 3D, e uma cirurgia planejada para você voltar logo à sua rotina.",
   foto=("retrato", "50% 12%"), consulta=("consultorio", "60% 35%"), ancora="Ver a recuperação dia a dia",
@@ -250,7 +250,7 @@ PROCS = [
   faixa_h2="Do dia da cirurgia ao treino",
   faixa_lede="Recuperação rápida, para mim, é você se sentir segura para retomar a vida sem pressa e sem ficar parada.",
   itens=[("De manhã", "Cirurgia de 40 a 50 minutos no Hospital Monte Sinai, com anestesia local e sedação leve na maioria dos casos."),
-         ("À tarde", "Você já está em casa."),
+         ("À tarde", "Normalmente, você já está em casa."),
          ("Na mesma semana", "Confortável para voltar à rotina, como trabalho e faculdade."),
          ("10 a 15 dias", "De volta ao treino. Dormir de lado, depois de 15 a 20 dias.")],
   nota="Esses são os prazos mais comuns. O seu eu confirmo na consulta e nos retornos.",
@@ -259,8 +259,8 @@ PROCS = [
            "A escolha é proporcional ao seu tórax e ao resultado que você quer. Muita gente muda de ideia quando vê a simulação."],
   inclui=["Avaliação completa e exame físico", "Simulação 3D", "Plano cirúrgico personalizado", "Orçamento válido por 3 meses"],
   faq_h2="Dúvidas sobre a prótese de mama",
-  faq=[("Vou precisar ficar internada?", "Não. A cirurgia é feita de manhã e à tarde você já está em casa."),
-       ("Qual é a anestesia?", "Na maioria das vezes, anestesia local com sedação leve, o que reduz riscos e dá mais conforto. A anestesia do seu caso eu defino com você na consulta, sempre buscando a opção mais segura."),
+  faq=[("Vou precisar ficar internada?", "Normalmente não. A cirurgia é feita de manhã e, na maioria dos casos, à tarde você já está em casa. Se o seu caso pedir mais tempo no hospital, eu te explico na consulta."),
+       ("Qual é a anestesia?", "Na maioria das vezes, anestesia local com sedação leve, o que reduz riscos e dá mais conforto. Dependendo do seu caso, pode ser outra, inclusive a geral. Eu defino com você na consulta, sempre buscando a opção mais segura."),
        ("Quanto tempo dura a cirurgia?", "Aproximadamente de 40 a 50 minutos."),
        ("Dói?", DOR),
        ("É perigoso colocar prótese de mama?", RISCO),
@@ -313,9 +313,9 @@ PROCS = [
   queixa="Gordura localizada, sem flacidez",
   resumo="Abdome, flancos, braços, culote, interno de coxa e região do sutiã, por dois furinhos de 5 mm.",
   titulo="MiniLipoLaserTD em Juiz de Fora, lipo com recuperação rápida",
-  desc="MiniLipoLaserTD em Juiz de Fora, com o Dr. Thiago Delgado: gordura localizada tratada por dois furinhos de 5 mm, com alta no mesmo dia.",
+  desc="MiniLipoLaserTD em Juiz de Fora, com o Dr. Thiago Delgado: gordura localizada tratada por dois furinhos de 5 mm, com alta normalmente no mesmo dia.",
   alt="Minilipoaspiração a laser", local="Abdome, flancos, braços, culote, coxas e costas",
-  lede="Para a gordura localizada que não vai embora com dieta nem com treino, tratada por dois furinhos de 5 mm e com alta no mesmo dia.",
+  lede="Para a gordura localizada que não vai embora com dieta nem com treino, tratada por dois furinhos de 5 mm e, normalmente, com alta no mesmo dia.",
   foto=("cirurgia", "50% 30%"), consulta=("retrato", "50% 10%"), ancora="Ver a recuperação dia a dia",
   para_lede="Você treina. Você se cuida. E ela continua aí. Gordura localizada não é falta de esforço, e é para ela que a MiniLipoLaserTD existe.",
   colunas=[("Gordura localizada, sem flacidez", "Abdome, flancos, braços, culote, interno de coxa e região do sutiã. É feita por áreas."),
@@ -323,7 +323,7 @@ PROCS = [
            ("Sobra de pele ou diástase", "Aí a MiniLipoLaserTD não resolve sozinha. O caminho costuma ser a lipoabdominoplastia.")],
   faixa_h2="Do dia do procedimento ao treino",
   faixa_lede="Potinho cheio, pochete vazia. E você de volta à rotina na mesma semana.",
-  itens=[("No dia", "Dois furinhos de 5 mm, anestesia local com sedação e alta no mesmo dia."),
+  itens=[("No dia", "Dois furinhos de 5 mm. Normalmente, com anestesia local e sedação e alta no mesmo dia."),
          ("Na mesma semana", "De volta à sua rotina."),
          ("1 semana a 15 dias", "De volta ao treino."),
          ("No primeiro mês", "Cinta, placas e drenagens com uma fisioterapeuta experiente.")],
@@ -334,8 +334,9 @@ PROCS = [
   inclui=["Avaliação completa e exame físico", "Bioimpedância", "Plano cirúrgico personalizado", "Orçamento válido por 3 meses"],
   faq_h2="Dúvidas sobre a MiniLipoLaserTD",
   faq=[("Quando a mini lipo é indicada?", "Quando existe gordura localizada e a pele ainda tem boa firmeza. Se já houver flacidez, eu associo tecnologias de retração de pele. Se houver sobra de pele, o caminho costuma ser a lipoabdominoplastia."),
-       ("A MiniLipoLaserTD precisa de corte grande?", "Não. São dois furinhos de 5 mm, com anestesia local e sedação."),
-       ("Vou precisar ficar internada?", "Não. Você é liberada do hospital no mesmo dia."),
+       ("A MiniLipoLaserTD precisa de corte grande?", "Não. São dois furinhos de 5 mm."),
+       ("Qual é a anestesia?", "Normalmente, anestesia local com sedação. Dependendo do procedimento, do volume e do seu caso, pode ser outra, inclusive a geral. Eu defino com você na consulta, sempre buscando a opção mais segura."),
+       ("Vou precisar ficar internada?", "Normalmente não. Na maioria dos casos você é liberada do hospital no mesmo dia. Isso pode mudar conforme o volume e o seu caso, e eu te explico na consulta."),
        ("Dói?", DOR),
        ("Quantos litros de gordura a mini lipo tira?", "Toda a gordura que pode ser removida da região escolhida. Já tive paciente em que saíram 4 litros do abdome e paciente em que saíram 400 ml, porque havia pouca gordura. Depende de quanta gordura existe para tirar."),
        ("Mini lipo é perigosa?", RISCO),
@@ -613,7 +614,7 @@ FAQ_HOME = [
  ("Você atende por plano de saúde?", "Não. O atendimento é particular, tanto na consulta quanto na cirurgia."),
  ("Quanto custa a consulta e como é o pagamento?", "A consulta custa R$ 1.200, presencial em Juiz de Fora ou online. Pode ser dividida em duas vezes: metade no agendamento, para reservar a data, e metade até uma semana antes. Cartão ou Pix."),
  ("A consulta pode ser online?", "Pode. A primeira consulta pode ser presencial, em Juiz de Fora, ou online."),
- ("Moro em outra cidade. Como funciona?", "Mais de 70% das minhas pacientes vêm de fora de Juiz de Fora, de outras cidades e regiões. A primeira consulta pode ser presencial, em Juiz de Fora, ou online. A cirurgia é feita em Juiz de Fora, no Hospital Monte Sinai. Na prótese de mama e na MiniLipoLaserTD, a alta é no mesmo dia."),
+ ("Moro em outra cidade. Como funciona?", "Mais de 70% das minhas pacientes vêm de fora de Juiz de Fora, de outras cidades e regiões. A primeira consulta pode ser presencial, em Juiz de Fora, ou online. A cirurgia é feita em Juiz de Fora, no Hospital Monte Sinai. Na prótese de mama e na MiniLipoLaserTD, a alta normalmente é no mesmo dia."),
  ("Quanto tempo de espera para consulta?", "A agenda costuma ficar bem cheia. Quanto antes você marcar, antes consegue a sua data. A Tamires informa as datas disponíveis pelo WhatsApp."),
  ("Em quanto tempo eu volto a treinar?", "Depende do procedimento. Prótese de mama e mastopexia: de 10 a 15 dias. MiniLipoLaserTD: de 1 semana a 15 dias. Lipoabdominoplastia: geralmente de 30 a 45 dias."),
  ("Cirurgia plástica é perigosa?", RISCO),
@@ -649,7 +650,7 @@ def home():
         </a>
       </li>''' for p in PROCS)
     mama, mini = POR_SLUG["protese-de-mama"], POR_SLUG["minilipolaser"]
-    itens_mama = [("De manhã", "Cirurgia com anestesia local e sedação leve, na maioria dos casos."), ("À tarde", "Você já está em casa."),
+    itens_mama = [("De manhã", "Cirurgia com anestesia local e sedação leve, na maioria dos casos."), ("À tarde", "Normalmente, você já está em casa."),
                   ("Na mesma semana", "Confortável para voltar ao trabalho ou à faculdade."), ("10 a 15 dias", "De volta ao treino.")]
     return head("Cirurgião plástico em Juiz de Fora | Dr. Thiago Delgado",
                 "Dr. Thiago Delgado, cirurgião plástico em Juiz de Fora: prótese de mama, mastopexia, MiniLipoLaserTD e lipoabdominoplastia. Atendimento particular.",

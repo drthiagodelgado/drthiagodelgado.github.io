@@ -17,6 +17,7 @@ Site estático de https://drthiagodelgado.com.br, servido pelo GitHub Pages a pa
 4. Palavras proibidas: "perfeita", "garantido", "o melhor", "único".
 5. Um artigo por pergunta, com a resposta direta no resumo.
 6. Não citar o tamanho da fila de espera em meses ("agenda cheia para os próximos 3 a 4 meses"). O texto é "a agenda costuma ficar bem cheia". O `verificar.py` barra a frase antiga.
+7. Anestesia e alta no mesmo dia nunca aparecem como regra: escrever "normalmente" ou "na maioria dos casos", porque dependem de cada caso.
 
 ## Google
 

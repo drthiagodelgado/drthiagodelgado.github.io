@@ -2,10 +2,14 @@
 
 Fonte única para textos clínicos do site. Cada item foi dito por ele. Não acrescentar nada que não esteja aqui ou em posts-instagram.md.
 
+## Anestesia e internação (vale para todos os procedimentos)
+- Dependem do procedimento, do volume e de cada caso. A anestesia pode ir de local com sedação até geral. Ele explica na consulta. (01/01/2027)
+- No texto, usar sempre "normalmente" ou "na maioria dos casos". Nunca afirmar como regra o tipo de anestesia nem a alta no mesmo dia. (01/01/2027)
+
 ## Prótese de Mama Recuperação Rápida TD
 - Duração da cirurgia: aproximadamente 40 a 50 minutos. (19/12/2026)
 - Anestesia: na maioria das vezes, local com sedação leve.
-- Cirurgia de manhã, em casa à tarde. Rotina (trabalho, faculdade) na mesma semana.
+- Cirurgia de manhã e, normalmente, em casa à tarde. Rotina (trabalho, faculdade) na mesma semana.
 - Treino: 10 a 15 dias. Dormir de lado: depois de 15 a 20 dias. (19/12/2026)
 - Mamografia: pode fazer. Recomendado controle anual com exame de imagem (ressonância ou ultrassonografia). (19/12/2026)
 - Tamanho: escolhido na consulta, na simulação 3D, proporcional ao tórax.
@@ -16,7 +20,7 @@ Fonte única para textos clínicos do site. Cada item foi dito por ele. Não acr
 - Normalmente alta no mesmo dia. Treino: 10 a 15 dias. No dia seguinte já usa celular, computador e sobe escada.
 
 ## MiniLipoLaserTD
-- Dois furinhos de 5 mm, anestesia local com sedação, alta no mesmo dia, rotina na mesma semana, treino em 1 semana a 15 dias.
+- Dois furinhos de 5 mm; normalmente, anestesia local com sedação e alta no mesmo dia; rotina na mesma semana, treino em 1 semana a 15 dias.
 - Primeiro mês: cinta, placas e drenagens com fisioterapeuta experiente.
 - Volume: retira toda a gordura que pode ser removida da região. Já houve caso de 4 litros no abdome e caso de 400 ml. (19/12/2026)
 - Áreas: abdome, flancos, braços, culote, interno de coxa, região do sutiã.
@@ -30,7 +34,7 @@ Fonte única para textos clínicos do site. Cada item foi dito por ele. Não acr
 
 ## Quantum e Morpheus
 - Estimulam a retração da pele. Para flacidez sem excesso de pele. Não retiram gordura nem corrigem diástase.
-- Anestesia: local com sedação; o Morpheus também pode ser só com anestesia local; podem ser feitos junto com outro procedimento, como a MiniLipoLaserTD. (19/12/2026)
+- Anestesia: normalmente local com sedação; o Morpheus também pode ser só com anestesia local; podem ser feitos junto com outro procedimento, como a MiniLipoLaserTD. (19/12/2026)
 - Volta à rotina: no dia seguinte ou até uma semana depois, conforme a evolução da paciente e a área tratada. (19/12/2026)
 
 ## Enxerto glúteo
